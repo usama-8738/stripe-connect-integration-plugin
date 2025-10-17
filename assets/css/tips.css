@@ -1,0 +1,379 @@
+/**
+ * Tip Form Styles
+ */
+
+/* Tip Row in Cart/Checkout */
+.sci-tip-row {
+    background: #f9fafb;
+    border-top: 2px solid #667eea;
+}
+
+.sci-tip-row th {
+    color: #667eea;
+    font-weight: 600;
+}
+
+/* Tip Form Container */
+.sci-tip-form {
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    position: relative;
+}
+
+.sci-tip-form.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.sci-tip-form.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -15px 0 0 -15px;
+    width: 30px;
+    height: 30px;
+    border: 3px solid #667eea;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Percentage Tip Options */
+.tip-percentage-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.tip-percentage-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px;
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    font-weight: 600;
+    color: #374151;
+}
+
+.tip-percentage-btn:hover {
+    border-color: #667eea;
+    background: #f3f4ff;
+}
+
+.tip-percentage-btn.selected {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.tip-percentage-btn .tip-amount {
+    display: block;
+    font-size: 12px;
+    margin-top: 5px;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.tip-percentage-btn.selected .tip-amount {
+    opacity: 1;
+}
+
+/* Custom Tip Input */
+.custom-tip-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+.custom-tip-input label {
+    font-weight: 600;
+    color: #374151;
+    margin: 0;
+}
+
+.custom-tip-input input {
+    flex: 1;
+    max-width: 150px;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.custom-tip-input input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.custom-tip-input .button {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.custom-tip-input .button:hover {
+    opacity: 0.9;
+}
+
+/* Current Tip Display */
+.current-tip {
+    margin-top: 15px;
+    padding: 12px;
+    background: #d1fae5;
+    border-left: 4px solid #10b981;
+    border-radius: 4px;
+}
+
+.current-tip p {
+    margin: 0;
+    color: #065f46;
+    font-weight: 600;
+}
+
+.current-tip .remove-tip {
+    color: #ef4444;
+    text-decoration: none;
+    margin-left: 10px;
+    font-weight: 400;
+}
+
+.current-tip .remove-tip:hover {
+    text-decoration: underline;
+}
+
+/* Tip Message */
+.tip-message {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.tip-message.success {
+    background: #d1fae5;
+    color: #065f46;
+    border-left: 3px solid #10b981;
+}
+
+.tip-message.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border-left: 3px solid #ef4444;
+}
+
+/* Tip Notice */
+.sci-tip-notice {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile View */
+.tip-percentage-options.mobile-view {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 480px) {
+    .tip-percentage-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .custom-tip-input {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .custom-tip-input input {
+        max-width: 100%;
+    }
+}
+
+/* Tip Calculator Modal */
+.sci-tip-calculator-modal {
+    display: block;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    animation: fadeIn 0.3s;
+}
+
+.sci-tip-calculator-modal .modal-content {
+    background-color: #fefefe;
+    margin: 10% auto;
+    padding: 30px;
+    border: none;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: slideIn 0.3s;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.sci-tip-calculator-modal .close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: -10px;
+}
+
+.sci-tip-calculator-modal .close:hover {
+    color: #000;
+}
+
+.sci-tip-calculator-modal h3 {
+    color: #1a202c;
+    margin-bottom: 20px;
+}
+
+.calculator-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.calculator-form input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.calculator-form input[type="range"] {
+    width: calc(100% - 60px);
+    margin-bottom: 15px;
+}
+
+#calc-percentage-display {
+    display: inline-block;
+    width: 50px;
+    text-align: center;
+    font-weight: 600;
+    color: #667eea;
+}
+
+.calc-results {
+    background: #f9fafb;
+    padding: 15px;
+    border-radius: 6px;
+    margin: 20px 0;
+}
+
+.calc-results p {
+    margin: 10px 0;
+    font-size: 18px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.calc-results span {
+    font-weight: 700;
+    color: #667eea;
+}
+
+.apply-calculated-tip {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.apply-calculated-tip:hover {
+    opacity: 0.9;
+}
+
+/* Order Details Tip Display */
+.sci-order-tip {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f9fafb;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.sci-order-tip h2 {
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+.sci-order-tip table {
+    width: 100%;
+    border: none;
+}
+
+.sci-order-tip th {
+    text-align: left;
+    padding: 8px 0;
+    color: #6b7280;
+}
+
+.sci-order-tip td {
+    text-align: right;
+    padding: 8px 0;
+    font-weight: 600;
+    color: #1a202c;
+}

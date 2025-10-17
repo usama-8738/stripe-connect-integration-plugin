@@ -1,0 +1,248 @@
+/**
+ * Public-facing styles for Stripe Connect Integration
+ */
+
+/* Stripe Connect Button */
+.stripe-connect-button {
+    display: inline-block;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.stripe-connect-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    color: white;
+    text-decoration: none;
+}
+
+/* Public Dashboard */
+.sci-public-dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.sci-public-dashboard h2 {
+    color: #1a202c;
+    font-size: 28px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #667eea;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.stat-card h3 {
+    margin: 0 0 10px 0;
+    color: #6b7280;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-card .value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a202c;
+}
+
+/* Payment Form */
+.sci-payment-form {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.sci-payment-form .form-group {
+    margin-bottom: 20px;
+}
+
+.sci-payment-form label {
+    display: block;
+    margin-bottom: 5px;
+    color: #374151;
+    font-weight: 500;
+}
+
+.sci-payment-form input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.sci-payment-form input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Stripe Elements */
+#card-element {
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background: white;
+}
+
+#card-errors {
+    color: #ef4444;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* Payment Button */
+.payment-button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.payment-button:hover {
+    opacity: 0.9;
+}
+
+.payment-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Loading Spinner */
+.sci-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: sci-spin 1s ease-in-out infinite;
+}
+
+@keyframes sci-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Success/Error Messages */
+.sci-message {
+    padding: 15px;
+    border-radius: 6px;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.sci-message.success {
+    background: #d1fae5;
+    color: #065f46;
+    border-left: 4px solid #10b981;
+}
+
+.sci-message.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border-left: 4px solid #ef4444;
+}
+
+/* Transaction List */
+.sci-transactions {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.sci-transactions th,
+.sci-transactions td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sci-transactions th {
+    background: #f9fafb;
+    font-weight: 600;
+    color: #374151;
+}
+
+.sci-transactions tbody tr:hover {
+    background: #f9fafb;
+}
+
+/* Status Badge */
+.sci-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.sci-status.success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.sci-status.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.sci-status.failed {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .sci-payment-form {
+        padding: 15px;
+    }
+    
+    .sci-transactions {
+        font-size: 14px;
+    }
+    
+    .sci-transactions th,
+    .sci-transactions td {
+        padding: 8px;
+    }
+}

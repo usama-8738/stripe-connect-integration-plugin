@@ -1,0 +1,33 @@
+{
+    "name": "stripe-connect-integration/plugin",
+    "description": "WordPress plugin for Stripe Connect integration with commission fees, application fees, and Uber Direct support",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0+",
+    "authors": [
+        {
+            "name": "Muhammad Suleman Afzal",
+            "email": "contact@copixels.com",
+            "homepage": "https://copixels.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.2",
+        "stripe/stripe-php": "^10.0"
+    },
+    "autoload": {
+        "classmap": [
+            "includes/",
+            "admin/",
+            "public/"
+        ]
+    },
+    "minimum-stability": "stable",
+    "keywords": [
+        "wordpress",
+        "plugin",
+        "stripe",
+        "stripe-connect",
+        "payment",
+        "e-commerce"
+    ]
+}
