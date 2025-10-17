@@ -1,25 +1,25 @@
 /* Stripe Connect Integration – Unified Admin Styles */
 
 :root {
-    --sci-color-primary: #5563de;
-    --sci-color-primary-light: #eef1ff;
-    --sci-color-accent: #7c3aed;
+    --sci-color-primary: #675bff;
+    --sci-color-primary-light: #f0f2ff;
+    --sci-color-accent: #8561ff;
     --sci-color-surface: #ffffff;
-    --sci-color-surface-muted: #f6f7fb;
-    --sci-color-border: #e3e6ef;
-    --sci-color-text: #1f2937;
-    --sci-color-text-muted: #6b7280;
-    --sci-color-success: #059669;
-    --sci-color-warning: #d97706;
-    --sci-color-error: #dc2626;
+    --sci-color-surface-muted: #f4f6ff;
+    --sci-color-border: #e5e8ff;
+    --sci-color-text: #1d2142;
+    --sci-color-text-muted: #6b6f88;
+    --sci-color-success: #1aa854;
+    --sci-color-warning: #f7b500;
+    --sci-color-error: #e03a3a;
 
     --sci-radius-sm: 6px;
-    --sci-radius-md: 10px;
-    --sci-radius-lg: 18px;
+    --sci-radius-md: 12px;
+    --sci-radius-lg: 20px;
 
-    --sci-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.08);
-    --sci-shadow-sm: 0 4px 10px rgba(15, 23, 42, 0.08);
-    --sci-shadow-md: 0 10px 25px rgba(15, 23, 42, 0.10);
+    --sci-shadow-xs: 0 1px 2px rgba(24, 32, 56, 0.06);
+    --sci-shadow-sm: 0 8px 20px rgba(24, 32, 56, 0.08);
+    --sci-shadow-md: 0 18px 40px rgba(24, 32, 56, 0.12);
 
     --sci-spacing-1: 4px;
     --sci-spacing-2: 8px;

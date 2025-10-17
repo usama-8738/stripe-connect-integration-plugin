@@ -27,7 +27,7 @@ $log_retention_days = get_option('sci_log_retention_days', 30);
     <form id="sci-settings-form" method="post">
         
         <!-- Mode Selection -->
-        <div class="sci-settings-section">
+        <div class="sci-section sci-settings-section">
             <h2>Environment Mode</h2>
             <div class="sci-mode-selector">
                 <label class="mode-option">
@@ -45,7 +45,7 @@ $log_retention_days = get_option('sci_log_retention_days', 30);
         </div>
         
         <!-- API Keys Section -->
-        <div class="sci-settings-section">
+        <div class="sci-section sci-settings-section">
             <h2>API Keys</h2>
             
             <!-- Test Keys -->
@@ -120,7 +120,7 @@ $log_retention_days = get_option('sci_log_retention_days', 30);
         </div>
         
         <!-- Fee Configuration -->
-        <div class="sci-settings-section">
+        <div class="sci-section sci-settings-section">
             <h2>Fee Configuration</h2>
             
             <table class="form-table">
@@ -191,7 +191,7 @@ $log_retention_days = get_option('sci_log_retention_days', 30);
         </div>
         
         <!-- General Settings -->
-        <div class="sci-settings-section">
+        <div class="sci-section sci-settings-section">
             <h2>General Settings</h2>
             
             <table class="form-table">
@@ -241,7 +241,7 @@ $log_retention_days = get_option('sci_log_retention_days', 30);
         </div>
         
         <!-- Fee Calculator -->
-        <div class="sci-settings-section">
+        <div class="sci-section sci-settings-section">
             <h2>Fee Calculator</h2>
             <div class="fee-calculator">
                 <label>

@@ -82,7 +82,7 @@ $total_fees = $wpdb->get_var(
     </div>
 
     <!-- Secondary Stats Row -->
-    <div class="sci-stats-grid" style="margin-top: -10px;">
+    <div class="sci-stats-grid secondary">
         <div class="sci-stat-card">
             <div class="stat-icon">
                 <span class="dashicons dashicons-admin-users"></span>
@@ -112,7 +112,7 @@ $total_fees = $wpdb->get_var(
     </div>
     
     <!-- Quick Actions -->
-    <div class="sci-quick-actions">
+    <div class="sci-section sci-quick-actions">
         <h2>Quick Actions</h2>
         <div class="action-buttons">
             <button class="button button-primary" id="test-connection">
@@ -144,7 +144,7 @@ $total_fees = $wpdb->get_var(
     </div>
     
     <!-- Recent Transactions -->
-    <div class="sci-recent-transactions">
+    <div class="sci-section sci-recent-transactions">
         <h2>Recent Transactions</h2>
         <table class="wp-list-table widefat fixed striped">
             <thead>
@@ -196,7 +196,7 @@ $total_fees = $wpdb->get_var(
     </div>
     
     <!-- System Logs Summary -->
-    <div class="sci-logs-summary">
+    <div class="sci-section sci-logs-summary">
         <h2>System Logs Summary</h2>
         <div class="logs-stats">
             <div class="log-stat">

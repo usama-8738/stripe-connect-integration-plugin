@@ -16,23 +16,11 @@
     margin-top: var(--sci-spacing-5);
 }
 
+.stripe-connect-wrap .sci-dashboard .sci-stats-grid.secondary {
+    margin-top: var(--sci-spacing-4);
+}
+
 .stripe-connect-wrap .sci-dashboard .sci-stat-card .stat-icon {
-    background: var(--sci-color-primary);
-}
-
-.stripe-connect-wrap .sci-dashboard .sci-stat-card:nth-of-type(2) .stat-icon {
-    background: #f97316;
-}
-
-.stripe-connect-wrap .sci-dashboard .sci-stat-card:nth-of-type(3) .stat-icon {
-    background: #14b8a6;
-}
-
-.stripe-connect-wrap .sci-dashboard .sci-stat-card:nth-of-type(4) .stat-icon {
-    background: #6366f1;
-}
-
-.stripe-connect-wrap .sci-dashboard .sci-stat-card:nth-of-type(5) .stat-icon {
     background: var(--sci-color-primary);
 }
 
