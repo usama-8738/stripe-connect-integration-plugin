@@ -283,4 +283,95 @@ class Stripe_Connect_API {
             );
         }
     }
+    
+    /**
+     * Fetch payment history from Stripe
+     */
+    public function get_payment_history($params = array()) {
+        if (!$this->is_stripe_sdk_loaded()) {
+            return array(
+                'success' => false,
+                'error' => 'Stripe SDK not properly loaded',
+                'data' => array(),
+            );
+        }
+        
+        if (!$this->secret_key) {
+            return array(
+                'success' => false,
+                'error' => 'No API key configured',
+                'data' => array(),
+            );
+        }
+        
+        try {
+            $charge_class = $this->get_stripe_class('Charge');
+            
+            $query = array(
+                'limit' => isset($params['limit']) ? (int) $params['limit'] : 100,
+            );
+            
+            if (isset($params['starting_after'])) {
+                $query['starting_after'] = $params['starting_after'];
+            }
+            
+            if (isset($params['created'])) {
+                $query['created'] = $params['created'];
+            }
+            
+            $charges = $charge_class::all($query);
+            
+            $payments = array();
+            foreach ($charges->data as $charge) {
+                $payments[] = array(
+                    'id' => $charge->id,
+                    'amount' => $charge->amount / 100,
+                    'currency' => strtoupper($charge->currency),
+                    'status' => $charge->status,
+                    'paid' => $charge->paid,
+                    'refunded' => $charge->refunded,
+                    'customer' => $charge->customer,
+                    'description' => $charge->description,
+                    'receipt_email' => $charge->receipt_email,
+                    'created' => $charge->created,
+                    'payment_method' => isset($charge->payment_method_details->type) ? $charge->payment_method_details->type : 'unknown',
+                );
+            }
+            
+            return array(
+                'success' => true,
+                'data' => $payments,
+                'has_more' => $charges->has_more,
+            );
+        } catch (Exception $e) {
+            $this->logger->log('error', 'Failed to fetch payment history', array('error' => $e->getMessage()));
+            return array(
+                'success' => false,
+                'error' => $e->getMessage(),
+                'data' => array(),
+            );
+        }
+    }
+    
+    /**
+     * Fetch balance from Stripe
+     */
+    public function get_balance() {
+        if (!$this->is_stripe_sdk_loaded()) {
+            return array('success' => false, 'error' => 'Stripe SDK not loaded');
+        }
+        
+        try {
+            $balance_class = $this->get_stripe_class('Balance');
+            $balance = $balance_class::retrieve();
+            
+            return array(
+                'success' => true,
+                'available' => $balance->available,
+                'pending' => $balance->pending,
+            );
+        } catch (Exception $e) {
+            return array('success' => false, 'error' => $e->getMessage());
+        }
+    }
 }

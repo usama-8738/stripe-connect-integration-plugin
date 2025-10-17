@@ -80,6 +80,36 @@ $total_fees = $wpdb->get_var(
             </div>
         </div>
     </div>
+
+    <!-- Secondary Stats Row -->
+    <div class="sci-stats-grid" style="margin-top: -10px;">
+        <div class="sci-stat-card">
+            <div class="stat-icon">
+                <span class="dashicons dashicons-admin-users"></span>
+            </div>
+            <div class="stat-content">
+                <h3>Connected Accounts</h3>
+                <p class="stat-value"><?php echo number_format((int) $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}sci_connected_accounts")); ?></p>
+                <span class="stat-label">Total connected</span>
+            </div>
+        </div>
+        <div class="sci-stat-card">
+            <div class="stat-icon">
+                <span class="dashicons dashicons-warning"></span>
+            </div>
+            <div class="stat-content">
+                <h3>Recent Errors (7d)</h3>
+                <p class="stat-value">
+                    <?php 
+                    $seven_days_ago = date('Y-m-d H:i:s', strtotime('-7 days', current_time('timestamp')));
+                    $recent_errors = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->prefix}sci_logs WHERE level = 'error' AND created_at >= %s", $seven_days_ago));
+                    echo number_format($recent_errors);
+                    ?>
+                </p>
+                <span class="stat-label">System logs</span>
+            </div>
+        </div>
+    </div>
     
     <!-- Quick Actions -->
     <div class="sci-quick-actions">
@@ -175,10 +205,7 @@ $total_fees = $wpdb->get_var(
                     <?php 
                     $info_count = 0;
                     foreach ($stats['by_level'] as $level) {
-                        if ($level->level === 'info') {
-                            $info_count = $level->count;
-                            break;
-                        }
+                        if ($level->level === 'info') { $info_count = $level->count; break; }
                     }
                     echo $info_count;
                     ?>
@@ -190,10 +217,7 @@ $total_fees = $wpdb->get_var(
                     <?php 
                     $warning_count = 0;
                     foreach ($stats['by_level'] as $level) {
-                        if ($level->level === 'warning') {
-                            $warning_count = $level->count;
-                            break;
-                        }
+                        if ($level->level === 'warning') { $warning_count = $level->count; break; }
                     }
                     echo $warning_count;
                     ?>
@@ -205,10 +229,7 @@ $total_fees = $wpdb->get_var(
                     <?php 
                     $error_count = 0;
                     foreach ($stats['by_level'] as $level) {
-                        if ($level->level === 'error') {
-                            $error_count = $level->count;
-                            break;
-                        }
+                        if ($level->level === 'error') { $error_count = $level->count; break; }
                     }
                     echo $error_count;
                     ?>

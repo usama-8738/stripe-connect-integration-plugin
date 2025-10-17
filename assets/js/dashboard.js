@@ -14,16 +14,20 @@ jQuery(document).ready(function($) {
     }
     
     function initializeCharts() {
-        // Revenue Chart
+        const currency = (window.sci_dashboard && sci_dashboard.currency) || 'USD';
+
+        // Revenue Chart (use localized data if present)
         const revenueCtx = document.getElementById('revenueChart');
         if (revenueCtx) {
+            const labels = (window.sci_dashboard && sci_dashboard.revenueLast7Days && sci_dashboard.revenueLast7Days.labels) || getLast7Days();
+            const values = (window.sci_dashboard && sci_dashboard.revenueLast7Days && sci_dashboard.revenueLast7Days.values) || generateRandomData(7, 1000, 5000);
             new Chart(revenueCtx.getContext('2d'), {
                 type: 'line',
                 data: {
-                    labels: getLast7Days(),
+                    labels: labels,
                     datasets: [{
                         label: 'Revenue',
-                        data: generateRandomData(7, 1000, 5000),
+                        data: values,
                         borderColor: '#667eea',
                         backgroundColor: 'rgba(102, 126, 234, 0.1)',
                         tension: 0.4
@@ -42,7 +46,7 @@ jQuery(document).ready(function($) {
                             beginAtZero: true,
                             ticks: {
                                 callback: function(value) {
-                                    return '$' + value.toLocaleString();
+                                    return formatCurrency(value, currency);
                                 }
                             }
                         }
@@ -50,16 +54,18 @@ jQuery(document).ready(function($) {
                 }
             });
         }
-        
-        // Fee Distribution Chart
+
+        // Fee Distribution Chart (use localized data if present)
         const feeCtx = document.getElementById('feeChart');
         if (feeCtx) {
+            const labels = (window.sci_dashboard && sci_dashboard.feeDistribution && sci_dashboard.feeDistribution.labels) || ['Commission', 'Application', 'Uber Direct'];
+            const values = (window.sci_dashboard && sci_dashboard.feeDistribution && sci_dashboard.feeDistribution.values) || [45, 35, 20];
             new Chart(feeCtx.getContext('2d'), {
                 type: 'doughnut',
                 data: {
-                    labels: ['Commission', 'Application', 'Uber Direct'],
+                    labels: labels,
                     datasets: [{
-                        data: [45, 35, 20],
+                        data: values,
                         backgroundColor: [
                             '#667eea',
                             '#764ba2',
@@ -96,5 +102,13 @@ jQuery(document).ready(function($) {
             data.push(Math.floor(Math.random() * (max - min + 1)) + min);
         }
         return data;
+    }
+
+    function formatCurrency(value, currency) {
+        try {
+            return new Intl.NumberFormat(undefined, { style: 'currency', currency: currency }).format(value);
+        } catch (e) {
+            return '$' + Number(value).toLocaleString();
+        }
     }
 });

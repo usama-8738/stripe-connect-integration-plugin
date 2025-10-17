@@ -1,362 +1,472 @@
-/* Stripe Connect Integration - Admin Styles (scoped) */
+/* Stripe Connect Integration – Unified Admin Styles */
 
-/* ============================================================================
-   Base & Scoping
-   ========================================================================== */
+:root {
+    --sci-color-primary: #5563de;
+    --sci-color-primary-light: #eef1ff;
+    --sci-color-accent: #7c3aed;
+    --sci-color-surface: #ffffff;
+    --sci-color-surface-muted: #f6f7fb;
+    --sci-color-border: #e3e6ef;
+    --sci-color-text: #1f2937;
+    --sci-color-text-muted: #6b7280;
+    --sci-color-success: #059669;
+    --sci-color-warning: #d97706;
+    --sci-color-error: #dc2626;
+
+    --sci-radius-sm: 6px;
+    --sci-radius-md: 10px;
+    --sci-radius-lg: 18px;
+
+    --sci-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.08);
+    --sci-shadow-sm: 0 4px 10px rgba(15, 23, 42, 0.08);
+    --sci-shadow-md: 0 10px 25px rgba(15, 23, 42, 0.10);
+
+    --sci-spacing-1: 4px;
+    --sci-spacing-2: 8px;
+    --sci-spacing-3: 12px;
+    --sci-spacing-4: 16px;
+    --sci-spacing-5: 20px;
+    --sci-spacing-6: 24px;
+    --sci-spacing-8: 32px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Base Layout                                                                */
+/* -------------------------------------------------------------------------- */
 .stripe-connect-wrap {
-    box-sizing: border-box;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--sci-color-text);
+    background: var(--sci-color-surface-muted);
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
 }
 
 .stripe-connect-wrap *,
 .stripe-connect-wrap *::before,
 .stripe-connect-wrap *::after {
-    box-sizing: inherit;
+    box-sizing: border-box;
 }
 
-/* Do not scope the admin menu icon rule since it lives in the WP admin menu */
-#adminmenu .toplevel_page_stripe-connect .wp-menu-image::before {
-    font-family: 'dashicons' !important;
-    content: '\f51e';
-    font-size: 20px !important;
-    line-height: 1 !important;
-}
-
-/* Ensure dashicons render consistently when used inside plugin UI */
-.stripe-connect-wrap .dashicons {
-    font-family: dashicons !important;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-/* ============================================================================
-   General Layout & Typography
-   ========================================================================== */
-.stripe-connect-wrap h1.wp-heading-inline {
-    margin-bottom: 0;
-}
-
-.stripe-connect-wrap .page-title {
+.stripe-connect-wrap .wp-heading-inline {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: var(--sci-spacing-3);
 }
 
-/* ============================================================================
-   Tab Navigation
-   ========================================================================== */
-.stripe-connect-wrap .nav-tab-wrapper {
-    border-bottom: 1px solid #c3c4c7;
-    margin-bottom: 20px;
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 1px;
+.stripe-connect-wrap .wp-header-end {
+    display: none;
 }
 
-.stripe-connect-wrap .nav-tab {
-    background: #f6f7f7;
-    border: 1px solid transparent;
-    border-top-color: #c3c4c7;
-    border-left-color: #c3c4c7;
-    border-right-color: #c3c4c7;
-    margin-right: 5px;
-    margin-bottom: -1px;
-    text-decoration: none;
-    flex-shrink: 0;
-    white-space: nowrap;
+/* Mode badge --------------------------------------------------------------- */
+.stripe-connect-wrap .sci-mode-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sci-spacing-2);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: var(--sci-spacing-3) 0 var(--sci-spacing-4);
 }
 
-.stripe-connect-wrap .nav-tab:hover {
-    background: #fff;
+.stripe-connect-wrap .sci-mode-indicator.test,
+.stripe-connect-wrap .sci-mode-indicator.test-mode {
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fed7aa;
 }
 
-.stripe-connect-wrap .nav-tab-active,
-.stripe-connect-wrap .nav-tab-active:hover {
-    background: #fff;
-    border-bottom-color: transparent;
+.stripe-connect-wrap .sci-mode-indicator.live,
+.stripe-connect-wrap .sci-mode-indicator.live-mode {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
 }
 
-/* Prevent horizontal scroll from nav tabs on small viewports */
-.stripe-connect-wrap .nav-tab-wrapper::-webkit-scrollbar {
-    height: 8px;
+/* Card helper -------------------------------------------------------------- */
+.stripe-connect-wrap .sci-card,
+.stripe-connect-wrap .sci-surface {
+    background: var(--sci-color-surface);
+    border: 1px solid var(--sci-color-border);
+    border-radius: var(--sci-radius-lg);
+    box-shadow: var(--sci-shadow-xs);
 }
 
-/* ============================================================================
-   Forms & Inputs
-   ========================================================================== */
-.stripe-connect-wrap .form-table {
-    max-width: 900px;
-    width: 100%;
-    table-layout: fixed;
+.stripe-connect-wrap .sci-section {
+    background: var(--sci-color-surface);
+    border: 1px solid var(--sci-color-border);
+    border-radius: var(--sci-radius-lg);
+    box-shadow: var(--sci-shadow-xs);
+    padding: var(--sci-spacing-5);
+    margin-bottom: var(--sci-spacing-6);
 }
 
-.stripe-connect-wrap .form-table th {
-    width: 250px;
+.stripe-connect-wrap .sci-section h2 {
+    margin: 0 0 var(--sci-spacing-4);
+    font-size: 18px;
     font-weight: 600;
 }
 
-.stripe-connect-wrap .form-table td {
-    padding-bottom: 20px;
+/* -------------------------------------------------------------------------- */
+/* Statistics Grid                                                            */
+/* -------------------------------------------------------------------------- */
+.stripe-connect-wrap .sci-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--sci-spacing-5);
+    margin: var(--sci-spacing-4) 0 var(--sci-spacing-6);
 }
 
-.stripe-connect-wrap .form-table p.description {
-    font-style: normal;
-    color: #646970;
-}
-
-.stripe-connect-wrap .form-table .regular-text {
-    width: 25em;
-}
-
-/* Fee input row: keep "% +" horizontal and centered */
-.stripe-connect-wrap .fee-inputs {
+.stripe-connect-wrap .sci-stat-card {
+    padding: var(--sci-spacing-5);
     display: flex;
+    gap: var(--sci-spacing-4);
     align-items: center;
-    gap: 6px;
-    flex-wrap: nowrap;
+    min-height: 120px;
+    transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
-.stripe-connect-wrap .fee-inputs .small-text {
-    width: 80px;
+.stripe-connect-wrap .sci-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sci-shadow-sm);
 }
 
-.stripe-connect-wrap .fee-inputs span {
-    font-weight: bold;
-    margin-right: 10px;
-    white-space: nowrap;
-}
-
-/* ============================================================================
-   Action Buttons & Indicators
-   ========================================================================== */
-.stripe-connect-wrap .sci-settings-actions {
-    margin-top: 20px;
-    padding: 15px;
-    background-color: #fff;
-    border: 1px solid #c3c4c7;
-    border-top: 1px solid #dcdcde;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+.stripe-connect-wrap .sci-stat-card .stat-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: var(--sci-radius-md);
+    background: var(--sci-color-primary);
+    color: #fff;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: var(--sci-shadow-sm);
 }
 
-.stripe-connect-wrap .sci-mode-indicator {
-    display: inline-block;
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 12px;
+.stripe-connect-wrap .sci-stat-card h3 {
+    margin: 0 0 var(--sci-spacing-2);
+    font-size: 13px;
     font-weight: 600;
     text-transform: uppercase;
-    vertical-align: middle;
+    letter-spacing: 0.06em;
+    color: var(--sci-color-text-muted);
 }
 
-.stripe-connect-wrap .sci-mode-indicator.test {
-    background: #fef3c7;
-    color: #92400e;
+.stripe-connect-wrap .sci-stat-card .stat-value {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
 }
 
-.stripe-connect-wrap .sci-mode-indicator.live {
-    background: #d1fae5;
-    color: #065f46;
+.stripe-connect-wrap .sci-stat-card .stat-label {
+    font-size: 13px;
+    color: var(--sci-color-text-muted);
 }
 
-/* ============================================================================
-   Tables (Transactions, Logs)
-   ========================================================================== */
-.stripe-connect-wrap .tablenav {
-    margin: 10px 0;
-    display: flex;
+.stripe-connect-wrap .sci-stat-card .status-indicator {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 6px;
+}
+
+.stripe-connect-wrap .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--sci-color-success);
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.15);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Quick actions                                                              */
+/* -------------------------------------------------------------------------- */
+.stripe-connect-wrap .sci-quick-actions {
+    padding: var(--sci-spacing-5);
+    margin-bottom: var(--sci-spacing-6);
+}
+
+.stripe-connect-wrap .sci-quick-actions h2 {
+    margin: 0 0 var(--sci-spacing-3);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.stripe-connect-wrap .sci-quick-actions .action-buttons {
+    display: flex;
+    gap: var(--sci-spacing-3);
     flex-wrap: wrap;
-    gap: 10px;
+}
+
+.stripe-connect-wrap .sci-quick-actions .button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sci-spacing-2);
+    padding: 10px 18px;
+    border-radius: var(--sci-radius-md);
+    border: 1px solid var(--sci-color-border);
+    background: #fff;
+    font-weight: 600;
+    color: var(--sci-color-text);
+    box-shadow: var(--sci-shadow-xs);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.stripe-connect-wrap .sci-quick-actions .button:hover {
+    box-shadow: var(--sci-shadow-sm);
+    transform: translateY(-2px);
+}
+
+.stripe-connect-wrap .sci-quick-actions .button .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.stripe-connect-wrap .sci-quick-actions .button-primary {
+    background: var(--sci-color-primary);
+    color: #fff;
+    border-color: var(--sci-color-primary);
+    box-shadow: var(--sci-shadow-sm);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Tables                                                                      */
+/* -------------------------------------------------------------------------- */
+.stripe-connect-wrap .tablenav {
+    margin: var(--sci-spacing-5) 0;
+    padding: var(--sci-spacing-3);
+    border-radius: var(--sci-radius-md);
+    background: var(--sci-color-surface);
+    border: 1px solid var(--sci-color-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sci-spacing-3);
+    align-items: center;
 }
 
 .stripe-connect-wrap .tablenav .actions,
 .stripe-connect-wrap .tablenav .alignleft,
 .stripe-connect-wrap .tablenav .alignright {
     display: flex;
-    gap: 10px;
     align-items: center;
-    padding: 0;
-    flex-wrap: wrap;
+    gap: var(--sci-spacing-3);
+    margin: 0;
+    float: none;
+}
+
+.stripe-connect-wrap .tablenav select,
+.stripe-connect-wrap .tablenav input[type="date"],
+.stripe-connect-wrap .tablenav input[type="search"] {
+    border: 1px solid var(--sci-color-border);
+    border-radius: var(--sci-radius-md);
+    padding: 8px 12px;
+    font-size: 14px;
 }
 
 .stripe-connect-wrap .tablenav .search-box {
     display: flex;
-    gap: 6px;
     align-items: center;
-    margin: 0;
+    gap: var(--sci-spacing-2);
 }
 
-.stripe-connect-wrap .tablenav .search-box input[type="search"] {
-    width: 200px;
-    margin: 0;
+.stripe-connect-wrap .wp-list-table {
+    border-radius: var(--sci-radius-lg);
+    border: 1px solid var(--sci-color-border);
+    overflow: hidden;
+    box-shadow: var(--sci-shadow-xs);
 }
 
-/* Export CSV button alignment */
-.stripe-connect-wrap #export-transactions {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin: 0;
+.stripe-connect-wrap .wp-list-table thead th {
+    background: var(--sci-color-primary-light);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--sci-color-text);
 }
 
-.stripe-connect-wrap #export-transactions .dashicons {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
-    line-height: 1;
+.stripe-connect-wrap .wp-list-table tbody tr:hover {
+    background: rgba(85, 99, 222, 0.08);
 }
 
-/* WP list tables inside plugin */
+.stripe-connect-wrap .wp-list-table td,
 .stripe-connect-wrap .wp-list-table th {
-    font-weight: 600;
-    color: #374151;
-    background: #f9fafb;
+    padding: var(--sci-spacing-3) var(--sci-spacing-4);
 }
 
-.stripe-connect-wrap .wp-list-table td {
-    vertical-align: middle;
+.stripe-connect-wrap .wp-list-table code {
+    background: var(--sci-color-primary-light);
+    padding: 3px 6px;
+    border-radius: var(--sci-radius-sm);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--sci-color-primary);
 }
 
 .stripe-connect-wrap .wp-list-table .no-data {
-    text-align: center;
     padding: 60px !important;
-    color: #9ca3af;
-    font-size: 16px;
+    color: var(--sci-color-text-muted);
 }
 
-.stripe-connect-wrap .row-actions {
-    margin-top: 5px;
-}
-
-.stripe-connect-wrap .row-actions a {
-    color: #667eea;
-    text-decoration: none;
+/* Status labels ----------------------------------------------------------- */
+.stripe-connect-wrap .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
     font-size: 12px;
-}
-
-.stripe-connect-wrap .row-actions a:hover {
-    color: #764ba2;
-    text-decoration: underline;
-}
-
-/* ============================================================================
-   Cards & Widgets
-   ========================================================================== */
-.stripe-connect-wrap .sci-card {
-    background: #fff;
-    border: 1px solid #c3c4c7;
-    margin-bottom: 20px;
-}
-
-.stripe-connect-wrap .sci-card .hndle {
-    font-size: 14px;
-    padding: 8px 12px;
-    margin: 0;
-    line-height: 1.4;
-    border-bottom: 1px solid #c3c4c7;
-}
-
-.stripe-connect-wrap .sci-card .inside {
-    padding: 12px;
-    margin: 0;
-}
-
-/* ============================================================================
-   Status Badges
-   ========================================================================== */
-.stripe-connect-wrap .status-badge,
-.stripe-connect-wrap .status-badge[class*="status-"] {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 12px;
-    font-size: 11px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    border: 1px solid transparent;
 }
 
-.stripe-connect-wrap .status-badge.status-succeeded,
 .stripe-connect-wrap .status-succeeded {
-    background: #d1fae5;
-    color: #065f46;
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
 }
 
-.stripe-connect-wrap .status-badge.status-pending,
 .stripe-connect-wrap .status-pending {
-    background: #fef3c7;
-    color: #92400e;
+    background: #fff7ed;
+    color: #c2410c;
+    border-color: #fecba1;
 }
 
-.stripe-connect-wrap .status-badge.status-failed,
 .stripe-connect-wrap .status-failed {
-    background: #fee2e2;
-    color: #991b1b;
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
 }
 
-.stripe-connect-wrap .status-badge.status-processing,
-.stripe-connect-wrap .status-processing {
-    background: #dbeafe;
-    color: #1e40af;
-}
-
-.stripe-connect-wrap .status-badge.status-refunded,
-.stripe-connect-wrap .status-refunded {
-    background: #e5e7eb;
-    color: #374151;
-}
-
-/* ============================================================================
-   Notices & Alerts
-   ========================================================================== */
-.stripe-connect-wrap .sci-notice {
-    padding: 12px;
-    margin: 15px 0;
-    border-left: 4px solid;
+/* -------------------------------------------------------------------------- */
+/* Forms                                                                      */
+/* -------------------------------------------------------------------------- */
+.stripe-connect-wrap .form-table {
+    border-radius: var(--sci-radius-lg);
+    border: 1px solid var(--sci-color-border);
+    overflow: hidden;
+    box-shadow: var(--sci-shadow-xs);
     background: #fff;
-    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
 }
 
-.stripe-connect-wrap .sci-notice.success { border-left-color: #46b450; background: #d1fae5; color: #065f46; }
-.stripe-connect-wrap .sci-notice.error { border-left-color: #dc3232; background: #fee2e2; color: #991b1b; }
-.stripe-connect-wrap .sci-notice.warning { border-left-color: #ffb900; background: #fef3c7; color: #92400e; }
-.stripe-connect-wrap .sci-notice.info { border-left-color: #00a0d2; background: #e0f2fe; color: #075985; }
+.stripe-connect-wrap .form-table th {
+    width: 220px;
+    font-weight: 600;
+    color: var(--sci-color-text);
+}
 
-/* ============================================================================
-   Utilities
-   ========================================================================== */
-.stripe-connect-wrap .sci-text-success { color: #46b450; }
-.stripe-connect-wrap .sci-text-error { color: #dc3232; }
-.stripe-connect-wrap .sci-flex { display: flex; }
-.stripe-connect-wrap .sci-align-center { align-items: center; }
-.stripe-connect-wrap .sci-gap-10 { gap: 10px; }
-.stripe-connect-wrap .sci-hidden { display: none; }
+.stripe-connect-wrap .form-table input,
+.stripe-connect-wrap .form-table select,
+.stripe-connect-wrap .form-table textarea {
+    border: 1px solid var(--sci-color-border);
+    border-radius: var(--sci-radius-md);
+    padding: 10px 14px;
+    font-size: 14px;
+    width: 100%;
+    max-width: 420px;
+    transition: border 140ms ease, box-shadow 140ms ease;
+}
 
-/* Prevent plugin styles from overflowing the admin width */
-.stripe-connect-wrap { overflow-x: hidden; }
+.stripe-connect-wrap .form-table input:focus,
+.stripe-connect-wrap .form-table select:focus,
+.stripe-connect-wrap .form-table textarea:focus {
+    border-color: var(--sci-color-primary);
+    box-shadow: 0 0 0 3px rgba(85, 99, 222, 0.15);
+    outline: none;
+}
 
-/* ============================================================================
-   Responsive
-   ========================================================================== */
-@media screen and (max-width: 782px) {
-    .stripe-connect-wrap .form-table,
-    .stripe-connect-wrap .form-table .regular-text {
-        width: 100%;
-        max-width: 100%;
+.stripe-connect-wrap .fee-inputs {
+    display: flex;
+    align-items: center;
+    gap: var(--sci-spacing-2);
+    flex-wrap: wrap;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Buttons                                                                    */
+/* -------------------------------------------------------------------------- */
+.stripe-connect-wrap .button {
+    border-radius: var(--sci-radius-md);
+    border: 1px solid var(--sci-color-border);
+    padding: 8px 16px;
+    font-weight: 600;
+    box-shadow: var(--sci-shadow-xs);
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.stripe-connect-wrap .button:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--sci-shadow-sm);
+}
+
+.stripe-connect-wrap .button-primary {
+    background: var(--sci-color-primary);
+    color: #fff;
+    border-color: var(--sci-color-primary);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Logs                                                                       */
+/* -------------------------------------------------------------------------- */
+.stripe-connect-wrap .log-level {
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.stripe-connect-wrap .log-level.info {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.stripe-connect-wrap .log-level.warning {
+    background: #fffbeb;
+    color: #b45309;
+}
+
+.stripe-connect-wrap .log-level.error {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Utilities                                                                  */
+/* -------------------------------------------------------------------------- */
+.stripe-connect-wrap .sci-text-muted { color: var(--sci-color-text-muted); }
+
+/* -------------------------------------------------------------------------- */
+/* Responsive                                                                 */
+/* -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+    .stripe-connect-wrap .sci-stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     }
 
     .stripe-connect-wrap .form-table th {
-        width: auto;
+        width: 100%;
+    }
+
+    .stripe-connect-wrap .form-table th,
+    .stripe-connect-wrap .form-table td {
+        display: block;
+        width: 100%;
     }
 
     .stripe-connect-wrap .tablenav {
-        gap: 8px;
+        flex-direction: column;
+        align-items: stretch;
     }
 
+    .stripe-connect-wrap .tablenav .actions,
     .stripe-connect-wrap .tablenav .alignleft,
     .stripe-connect-wrap .tablenav .alignright {
         width: 100%;

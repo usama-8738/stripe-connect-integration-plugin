@@ -15,6 +15,8 @@ class Stripe_Connect_Admin {
             'stripe-connect_page_stripe-connect-settings',
             'stripe-connect_page_stripe-connect-transactions',
             'stripe-connect_page_stripe-connect-logs',
+            'stripe-connect_page_stripe-connect-payment-history',
+            'stripe-connect_page_stripe-connect-analytics',
             'stripe-connect_page_stripe-connect-tip-reports',
         );
 
@@ -53,6 +55,8 @@ class Stripe_Connect_Admin {
             'stripe-connect_page_stripe-connect-settings',
             'stripe-connect_page_stripe-connect-transactions',
             'stripe-connect_page_stripe-connect-logs',
+            'stripe-connect_page_stripe-connect-payment-history',
+            'stripe-connect_page_stripe-connect-analytics',
             'stripe-connect_page_stripe-connect-tip-reports',
         );
 
@@ -100,6 +104,87 @@ class Stripe_Connect_Admin {
                 'nonce' => wp_create_nonce('sci_ajax_nonce'),
             )
         );
+
+        // Provide dashboard data only on the dashboard page
+        if ($hook_suffix === 'toplevel_page_stripe-connect') {
+            global $wpdb;
+            $mode = get_option('sci_mode', 'test');
+            $currency = get_option('sci_currency', 'USD');
+
+            // Build last 7 days revenue data
+            $labels = array();
+            $values = array();
+            $now_ts = current_time('timestamp');
+            $table = $wpdb->prefix . 'sci_transactions';
+            for ($i = 6; $i >= 0; $i--) {
+                $day_date = gmdate('Y-m-d', strtotime("-{$i} days", $now_ts));
+                $labels[] = date_i18n('D', strtotime($day_date));
+                $sum = (float) $wpdb->get_var($wpdb->prepare(
+                    "SELECT SUM(amount) FROM {$table} WHERE mode = %s AND status = 'succeeded' AND DATE(created_at) = %s",
+                    $mode,
+                    $day_date
+                ));
+                $values[] = round($sum ?: 0, 2);
+            }
+
+            // Fee distribution sums
+            $fee_commission = (float) $wpdb->get_var($wpdb->prepare(
+                "SELECT SUM(commission_fee) FROM {$table} WHERE mode = %s AND status = 'succeeded'",
+                $mode
+            ));
+            $fee_application = (float) $wpdb->get_var($wpdb->prepare(
+                "SELECT SUM(application_fee) FROM {$table} WHERE mode = %s AND status = 'succeeded'",
+                $mode
+            ));
+            $fee_uber = (float) $wpdb->get_var($wpdb->prepare(
+                "SELECT SUM(uber_direct_fee) FROM {$table} WHERE mode = %s AND status = 'succeeded'",
+                $mode
+            ));
+
+            // Log counts
+            $logger = new Stripe_Connect_Logger();
+            $log_stats = $logger->get_log_stats();
+            $info_count = 0; $warning_count = 0; $error_count = 0;
+            if (!empty($log_stats['by_level'])) {
+                foreach ($log_stats['by_level'] as $level_row) {
+                    if ($level_row->level === 'info') { $info_count = (int) $level_row->count; }
+                    if ($level_row->level === 'warning') { $warning_count = (int) $level_row->count; }
+                    if ($level_row->level === 'error') { $error_count = (int) $level_row->count; }
+                }
+            }
+
+            // Connected accounts
+            $accounts_total = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}sci_connected_accounts");
+
+            wp_localize_script(
+                $this->plugin_name . '-dashboard',
+                'sci_dashboard',
+                array(
+                    'mode' => $mode,
+                    'currency' => $currency,
+                    'revenueLast7Days' => array(
+                        'labels' => $labels,
+                        'values' => $values,
+                    ),
+                    'feeDistribution' => array(
+                        'labels' => array('Commission', 'Application', 'Uber Direct'),
+                        'values' => array(
+                            round($fee_commission, 2),
+                            round($fee_application, 2),
+                            round($fee_uber, 2),
+                        ),
+                    ),
+                    'logCounts' => array(
+                        'info' => $info_count,
+                        'warning' => $warning_count,
+                        'error' => $error_count,
+                    ),
+                    'connectedAccounts' => array(
+                        'total' => $accounts_total,
+                    ),
+                )
+            );
+        }
     }
     
     public function add_admin_menu() {
@@ -149,6 +234,24 @@ class Stripe_Connect_Admin {
             array($this, 'display_logs')
         );
         
+        add_submenu_page(
+            'stripe-connect',
+            'Payment History',
+            'Payment History',
+            'manage_options',
+            'stripe-connect-payment-history',
+            array($this, 'display_payment_history')
+        );
+        
+        add_submenu_page(
+            'stripe-connect',
+            'Analytics',
+            'Analytics',
+            'manage_options',
+            'stripe-connect-analytics',
+            array($this, 'display_analytics')
+        );
+        
         // Add tip reports if WooCommerce is active
         if (class_exists('WooCommerce')) {
             add_submenu_page(
@@ -180,6 +283,14 @@ class Stripe_Connect_Admin {
     
     public function display_tip_reports() {
         require_once SCI_PLUGIN_DIR . 'admin/partials/tip-reports-display.php';
+    }
+    
+    public function display_payment_history() {
+        require_once SCI_PLUGIN_DIR . 'admin/partials/payment-history-display.php';
+    }
+    
+    public function display_analytics() {
+        require_once SCI_PLUGIN_DIR . 'admin/partials/analytics-display.php';
     }
     
     public function save_settings() {

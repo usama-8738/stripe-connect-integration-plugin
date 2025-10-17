@@ -1,176 +1,126 @@
-/* Stripe Connect Integration - Dashboard Styles (scoped) */
+/* Stripe Connect Integration – Dashboard Styles */
 
-/* ==========================================================================
-   Dashboard Container
-   ========================================================================= */
-.stripe-connect-wrap .sci-dashboard {
-	margin-left: -20px;
-	margin-right: -20px;
-	background-color: #f6f7f7;
-	padding: 1px 0 20px;
-	overflow-x: hidden;
+.stripe-connect-wrap.sci-dashboard {
+    background: var(--sci-color-surface-muted);
+    padding: var(--sci-spacing-6) var(--sci-spacing-8) var(--sci-spacing-10);
+    overflow-x: hidden;
 }
 
-/* ==========================================================================
-   Stats Grid
-   ========================================================================= */
-.stripe-connect-wrap .sci-stats-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-	gap: 20px;
-	margin-bottom: 30px;
-	padding: 0 20px;
+/* Heading ----------------------------------------------------------------- */
+.stripe-connect-wrap .sci-dashboard h1.wp-heading-inline {
+    margin-bottom: var(--sci-spacing-2);
 }
 
-.stripe-connect-wrap .sci-stat-card {
-	background-color: #fff;
-	border: 1px solid #e2e8f0;
-	border-radius: 8px;
-	padding: 20px;
-	box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-	transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* Stats grid --------------------------------------------------------------- */
+.stripe-connect-wrap .sci-dashboard .sci-stats-grid {
+    margin-top: var(--sci-spacing-5);
 }
 
-.stripe-connect-wrap .sci-stat-card:hover {
-	transform: translateY(-3px);
-	box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+.stripe-connect-wrap .sci-dashboard .sci-stat-card .stat-icon {
+    background: var(--sci-color-primary);
 }
 
-.stripe-connect-wrap .sci-stat-header {
-	display: flex;
-	align-items: flex-start;
-	justify-content: space-between;
-	margin-bottom: 15px;
+.stripe-connect-wrap .sci-dashboard .sci-stat-card:nth-of-type(2) .stat-icon {
+    background: #f97316;
 }
 
-.stripe-connect-wrap .sci-stat-title {
-	font-size: 14px;
-	font-weight: 600;
-	color: #64748b;
-	margin: 0;
+.stripe-connect-wrap .sci-dashboard .sci-stat-card:nth-of-type(3) .stat-icon {
+    background: #14b8a6;
 }
 
-.stripe-connect-wrap .sci-stat-value {
-	font-size: 28px;
-	font-weight: 700;
-	color: #1e293b;
-	margin: 0;
+.stripe-connect-wrap .sci-dashboard .sci-stat-card:nth-of-type(4) .stat-icon {
+    background: #6366f1;
 }
 
-.stripe-connect-wrap .sci-stat-icon {
-	width: 40px;
-	height: 40px;
-	border-radius: 8px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	color: #fff;
-	font-size: 20px;
-	flex-shrink: 0;
+.stripe-connect-wrap .sci-dashboard .sci-stat-card:nth-of-type(5) .stat-icon {
+    background: var(--sci-color-primary);
 }
 
-.stripe-connect-wrap .sci-stat-icon.revenue { background: linear-gradient(135deg, #667eea, #764ba2); }
-.stripe-connect-wrap .sci-stat-icon.transactions { background: linear-gradient(135deg, #f093fb, #f5576c); }
-.stripe-connect-wrap .sci-stat-icon.fees { background: linear-gradient(135deg, #4facfe, #00f2fe); }
-.stripe-connect-wrap .sci-stat-icon.accounts { background: linear-gradient(135deg, #43e97b, #38f9d7); }
-
-/* ==========================================================================
-   Charts Section
-   ========================================================================= */
-.stripe-connect-wrap .sci-charts-section {
-	display: grid;
-	grid-template-columns: 2fr 1fr;
-	gap: 30px;
-	margin-bottom: 30px;
-	padding: 0 20px;
+/* Quick actions ----------------------------------------------------------- */
+.stripe-connect-wrap .sci-dashboard .sci-quick-actions .button-primary {
+    background: linear-gradient(135deg, var(--sci-color-primary), var(--sci-color-accent));
 }
 
-.stripe-connect-wrap .chart-container {
-	background-color: #fff;
-	border: 1px solid #e2e8f0;
-	border-radius: 8px;
-	padding: 20px;
-	box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-	position: relative;
+/* Charts ------------------------------------------------------------------ */
+.stripe-connect-wrap .sci-dashboard .sci-charts-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--sci-spacing-5);
+    margin-bottom: var(--sci-spacing-6);
 }
 
-.stripe-connect-wrap .chart-container h3 {
-	margin-top: 0;
-	margin-bottom: 20px;
-	font-size: 16px;
-	font-weight: 600;
+.stripe-connect-wrap .sci-dashboard .chart-container {
+    padding: var(--sci-spacing-5);
+    border-radius: var(--sci-radius-lg);
+    border: 1px solid var(--sci-color-border);
+    background: var(--sci-color-surface);
+    box-shadow: var(--sci-shadow-xs);
 }
 
-/* Force canvas height and prevent vertical stretching */
-.stripe-connect-wrap .chart-container canvas {
-	height: 320px !important;
-	width: 100% !important;
-	display: block;
+.stripe-connect-wrap .sci-dashboard .chart-container h3 {
+    margin: 0 0 var(--sci-spacing-4);
+    font-size: 17px;
+    font-weight: 600;
 }
 
-/* ==========================================================================
-   Recent Tables & Utilities
-   ========================================================================= */
-.stripe-connect-wrap .sci-recent-transactions,
-.stripe-connect-wrap .sci-logs-summary {
-	padding: 0 20px;
+.stripe-connect-wrap .sci-dashboard .chart-container canvas {
+    height: 300px !important;
 }
 
-.stripe-connect-wrap .log-level.info { background: #dbeafe; color: #1e40af; }
-.stripe-connect-wrap .log-level.warning { background: #fef3c7; color: #92400e; }
-.stripe-connect-wrap .log-level.error { background: #fee2e2; color: #991b1b; }
-
-.stripe-connect-wrap .status-dot,
-.stripe-connect-wrap .status-indicator .status-dot {
-	width: 10px;
-	height: 10px;
-	border-radius: 50%;
-	display: inline-block;
-	margin-right: 6px;
+/* Recent transactions ----------------------------------------------------- */
+.stripe-connect-wrap .sci-dashboard .sci-recent-transactions,
+.stripe-connect-wrap .sci-dashboard .sci-logs-summary {
+    padding: var(--sci-spacing-5);
+    border-radius: var(--sci-radius-lg);
+    border: 1px solid var(--sci-color-border);
+    box-shadow: var(--sci-shadow-xs);
+    background: var(--sci-color-surface);
+    margin-bottom: var(--sci-spacing-6);
 }
 
-.stripe-connect-wrap .status-dot.active { background: #10b981; }
-.stripe-connect-wrap .status-dot.warning { background: #f59e0b; }
-.stripe-connect-wrap .status-dot.error { background: #ef4444; }
-
-/* ==========================================================================
-   Quick Actions
-   ========================================================================= */
-.stripe-connect-wrap .sci-quick-actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
-	padding: 0 20px 10px;
+.stripe-connect-wrap .sci-dashboard .sci-recent-transactions h2,
+.stripe-connect-wrap .sci-dashboard .sci-logs-summary h2 {
+    margin: 0 0 var(--sci-spacing-4);
+    font-size: 18px;
+    font-weight: 600;
 }
 
-.stripe-connect-wrap .sci-quick-actions .button {
-	white-space: nowrap;
+/* Logs summary stats ------------------------------------------------------ */
+.stripe-connect-wrap .sci-dashboard .logs-stats {
+    display: flex;
+    gap: var(--sci-spacing-4);
+    flex-wrap: wrap;
 }
 
-/* ==========================================================================
-   Responsive
-   ========================================================================= */
-@media screen and (max-width: 1200px) {
-	.stripe-connect-wrap .sci-charts-section {
-		grid-template-columns: 1fr;
-	}
+.stripe-connect-wrap .sci-dashboard .log-stat {
+    flex: 1;
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sci-spacing-3) var(--sci-spacing-4);
+    background: var(--sci-color-surface-muted);
+    border-radius: var(--sci-radius-md);
 }
 
-@media screen and (max-width: 782px) {
-	.stripe-connect-wrap .sci-dashboard {
-		margin-left: 0;
-		margin-right: 0;
-	}
+.stripe-connect-wrap .sci-dashboard .log-stat .log-count {
+    font-size: 22px;
+    font-weight: 700;
+}
 
-	.stripe-connect-wrap .sci-stats-grid,
-	.stripe-connect-wrap .sci-charts-section,
-	.stripe-connect-wrap .sci-quick-actions,
-	.stripe-connect-wrap .sci-recent-transactions,
-	.stripe-connect-wrap .sci-logs-summary {
-		padding: 0 10px;
-	}
+/* Responsive -------------------------------------------------------------- */
+@media (max-width: 960px) {
+    .stripe-connect-wrap.sci-dashboard {
+        padding: var(--sci-spacing-5);
+    }
+}
 
-	.stripe-connect-wrap .chart-container canvas {
-		height: 280px !important;
-	}
+@media (max-width: 640px) {
+    .stripe-connect-wrap.sci-dashboard {
+        padding: var(--sci-spacing-4);
+    }
+
+    .stripe-connect-wrap .sci-dashboard .chart-container canvas {
+        height: 250px !important;
+    }
 }
