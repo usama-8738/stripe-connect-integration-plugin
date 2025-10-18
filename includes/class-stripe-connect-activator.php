@@ -1,5 +1,4 @@
 <?php
-
 class Stripe_Connect_Activator {
 
 	public static function activate() {
@@ -36,7 +35,10 @@ class Stripe_Connect_Activator {
             commission_fee decimal(10,2) DEFAULT 0,
             application_fee decimal(10,2) DEFAULT 0,
             uber_direct_fee decimal(10,2) DEFAULT 0,
+            stripe_fee decimal(10,2) DEFAULT 0,
+            platform_fee decimal(10,2) DEFAULT 0,
             net_amount decimal(10,2) DEFAULT 0,
+            fulfillment_type varchar(20) DEFAULT 'delivery',
             customer_email varchar(255),
             description text,
             metadata longtext,
@@ -118,6 +120,8 @@ class Stripe_Connect_Activator {
 			'sci_live_secret_key' => '',
 			'sci_commission_fee_percentage' => 2.9,
 			'sci_commission_fee_fixed' => 0.30,
+			'sci_stripe_fee_percentage' => 2.9,
+			'sci_stripe_fee_fixed' => 0.30,
 			'sci_application_fee_percentage' => 5.0,
 			'sci_enable_uber_direct' => false,
 			'sci_uber_direct_fee_percentage' => 2.0,

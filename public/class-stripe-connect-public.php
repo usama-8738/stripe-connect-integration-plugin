@@ -129,25 +129,49 @@ class Stripe_Connect_Public {
         global $wpdb;
         $table = $wpdb->prefix . 'sci_transactions';
         
-        $fees = new Stripe_Connect_Fees();
-        $amount = $payment_intent->amount / 100;
-        $fee_breakdown = $fees->calculate_fees($amount);
+        $amount = isset($payment_intent->amount) ? ($payment_intent->amount / 100) : 0;
+        $metadata = array();
+        $raw_metadata = isset($payment_intent->metadata) ? $payment_intent->metadata : array();
+        
+        if (is_object($raw_metadata) && method_exists($raw_metadata, 'toArray')) {
+            $metadata = $raw_metadata->toArray();
+        } elseif (is_array($raw_metadata)) {
+            $metadata = $raw_metadata;
+        }
+
+        $commission_fee = isset($metadata['sci_commission_fee']) ? floatval($metadata['sci_commission_fee']) : (isset($metadata['commission_fee']) ? floatval($metadata['commission_fee']) : 0);
+        $application_fee = isset($metadata['sci_application_fee']) ? floatval($metadata['sci_application_fee']) : (isset($metadata['application_fee']) ? floatval($metadata['application_fee']) : 0);
+        $uber_direct_fee = isset($metadata['sci_uber_direct_fee']) ? floatval($metadata['sci_uber_direct_fee']) : (isset($metadata['uber_direct_fee']) ? floatval($metadata['uber_direct_fee']) : 0);
+        $stripe_fee = isset($metadata['sci_stripe_fee']) ? floatval($metadata['sci_stripe_fee']) : 0;
+        $platform_fee = isset($metadata['sci_platform_fees']) ? floatval($metadata['sci_platform_fees']) : ($commission_fee + $application_fee + $uber_direct_fee);
+        $total_fees = isset($metadata['sci_total_fees']) ? floatval($metadata['sci_total_fees']) : ($platform_fee + $stripe_fee);
+        $tip_amount = isset($metadata['sci_tip_amount']) ? floatval($metadata['sci_tip_amount']) : 0;
+        $base_amount = isset($metadata['sci_base_amount']) ? floatval($metadata['sci_base_amount']) : $amount;
+		$charge_amount_meta = isset($metadata['sci_charge_amount']) ? floatval($metadata['sci_charge_amount']) : null;
+		$total_amount = ($charge_amount_meta !== null) ? $charge_amount_meta : (isset($metadata['sci_total_amount']) ? floatval($metadata['sci_total_amount']) : ($base_amount + $tip_amount));
+        $net_amount = isset($metadata['sci_net_amount']) ? floatval($metadata['sci_net_amount']) : ($total_amount - $total_fees);
+        $fulfillment_type = isset($metadata['sci_fulfillment_type']) ? sanitize_text_field($metadata['sci_fulfillment_type']) : 'delivery';
         
         $wpdb->insert(
             $table,
             array(
                 'transaction_id' => $payment_intent->id,
-                'amount' => $amount,
+                'amount' => $base_amount,
+                'tip_amount' => $tip_amount,
+                'total_amount' => $total_amount,
                 'currency' => strtoupper($payment_intent->currency),
                 'status' => 'succeeded',
                 'mode' => get_option('sci_mode', 'test'),
-                'commission_fee' => $fee_breakdown['commission_fee'],
-                'application_fee' => $fee_breakdown['application_fee'],
-                'uber_direct_fee' => $fee_breakdown['uber_direct_fee'],
-                'net_amount' => $fee_breakdown['net_amount'],
+                'commission_fee' => $commission_fee,
+                'application_fee' => $application_fee,
+                'uber_direct_fee' => $uber_direct_fee,
+                'stripe_fee' => $stripe_fee,
+                'platform_fee' => $platform_fee,
+                'net_amount' => $net_amount,
+                'fulfillment_type' => $fulfillment_type,
                 'customer_email' => $payment_intent->receipt_email,
                 'description' => $payment_intent->description,
-                'metadata' => json_encode($payment_intent->metadata),
+                'metadata' => json_encode($metadata),
                 'created_at' => current_time('mysql'),
             )
         );
@@ -155,7 +179,16 @@ class Stripe_Connect_Public {
         $logger = new Stripe_Connect_Logger();
         $logger->log('info', 'Payment succeeded', array(
             'payment_intent_id' => $payment_intent->id,
-            'amount' => $amount,
+            'amount' => $base_amount,
+            'fees' => array(
+                'commission' => $commission_fee,
+                'application' => $application_fee,
+                'uber_direct' => $uber_direct_fee,
+                'stripe' => $stripe_fee,
+                'platform' => $platform_fee,
+                'total' => $total_fees,
+                'net' => $net_amount,
+            ),
         ));
     }
     
@@ -298,7 +331,96 @@ class Stripe_Connect_Public {
                 <p>Your payment dashboard will appear here.</p>
             </div>
         </div>
-        <?php
-        return ob_get_clean();
-    }
+		<?php
+		return ob_get_clean();
+	}
+
+	public function ajax_calculate_fees() {
+		check_ajax_referer('sci_public_nonce', 'nonce');
+
+		$amount = isset($_POST['amount']) ? floatval($_POST['amount']) : 0;
+		if ($amount <= 0) {
+			wp_send_json_error(array('error' => 'Invalid amount.'));
+		}
+
+		$context = array(
+			'include_tip' => false,
+			'tip_amount' => 0,
+			'fulfillment_type' => 'delivery',
+		);
+
+		if (class_exists('WooCommerce') && function_exists('WC') && WC()->session) {
+			$session_data = WC()->session->get('sci_fee_breakdown');
+			if ($session_data && isset($session_data['fees'])) {
+				$context['include_tip'] = true;
+				$context['tip_amount'] = isset($session_data['tip_amount']) ? floatval($session_data['tip_amount']) : 0;
+				$context['fulfillment_type'] = isset($session_data['fulfillment_type']) ? $session_data['fulfillment_type'] : 'delivery';
+				$amount = isset($session_data['base_amount']) ? floatval($session_data['base_amount']) : $amount;
+			}
+		}
+
+		$fees = new Stripe_Connect_Fees();
+		$breakdown = $fees->calculate_fees($amount, $context);
+
+		wp_send_json_success($breakdown);
+	}
+
+	public function ajax_create_payment_intent() {
+		check_ajax_referer('sci_public_nonce', 'nonce');
+
+		$amount = isset($_POST['amount']) ? floatval($_POST['amount']) : 0;
+		if ($amount <= 0) {
+			wp_send_json_error(array('error' => 'Invalid amount.'));
+		}
+
+		$currency = isset($_POST['currency']) ? sanitize_text_field($_POST['currency']) : get_option('sci_currency', 'USD');
+
+		$context = array(
+			'include_tip' => false,
+			'tip_amount' => 0,
+			'fulfillment_type' => 'delivery',
+		);
+
+		if (class_exists('WooCommerce') && function_exists('WC') && WC()->session) {
+			$session_data = WC()->session->get('sci_fee_breakdown');
+			if ($session_data && isset($session_data['fees'])) {
+				$context['include_tip'] = true;
+				$context['tip_amount'] = isset($session_data['tip_amount']) ? floatval($session_data['tip_amount']) : 0;
+				$context['fulfillment_type'] = isset($session_data['fulfillment_type']) ? $session_data['fulfillment_type'] : 'delivery';
+				$amount = isset($session_data['base_amount']) ? floatval($session_data['base_amount']) : $amount;
+			}
+		}
+
+		$api = new Stripe_Connect_API();
+		$result = $api->create_payment_intent($amount, $currency, array(), $context);
+
+		if (!empty($result['success']) && isset($result['payment_intent'])) {
+			$payment_intent = $result['payment_intent'];
+			wp_send_json_success(array(
+				'client_secret' => isset($payment_intent->client_secret) ? $payment_intent->client_secret : '',
+				'fees' => $result['fees'],
+			));
+		}
+
+		wp_send_json_error(array('error' => isset($result['error']) ? $result['error'] : 'Unable to create payment intent.'));
+	}
+
+	public function ajax_check_connection_status() {
+		check_ajax_referer('sci_public_nonce', 'nonce');
+
+		$api = new Stripe_Connect_API();
+		$result = $api->test_connection();
+
+		if (!empty($result['success'])) {
+			wp_send_json_success(array(
+				'connected' => true,
+				'account_id' => isset($result['account_id']) ? $result['account_id'] : '',
+			));
+		}
+
+		wp_send_json_success(array(
+			'connected' => false,
+			'error' => isset($result['error']) ? $result['error'] : 'Not connected.',
+		));
+	}
 }

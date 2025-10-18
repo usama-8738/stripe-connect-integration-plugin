@@ -263,12 +263,14 @@
                     let html = '<h4>Fee Breakdown</h4>';
                     html += '<table class="fee-breakdown">';
                     html += '<tr><td>Original Amount:</td><td>' + formatAmount(amount) + '</td></tr>';
-                    html += '<tr><td>Commission Fee:</td><td>' + formatAmount(fees.commission_fee) + '</td></tr>';
-                    html += '<tr><td>Application Fee:</td><td>' + formatAmount(fees.application_fee) + '</td></tr>';
+                    html += '<tr><td>Platform Fees:</td><td>' + formatAmount(fees.platform_fees) + '</td></tr>';
+                    html += '<tr class="indent"><td>Commission:</td><td>' + formatAmount(fees.commission_fee) + '</td></tr>';
+                    html += '<tr class="indent"><td>Application:</td><td>' + formatAmount(fees.application_fee) + '</td></tr>';
                     if (fees.uber_direct_fee > 0) {
-                        html += '<tr><td>Uber Direct Fee:</td><td>' + formatAmount(fees.uber_direct_fee) + '</td></tr>';
+                        html += '<tr class="indent"><td>Delivery:</td><td>' + formatAmount(fees.uber_direct_fee) + '</td></tr>';
                     }
-                    html += '<tr><td><strong>Total Fees:</strong></td><td><strong>' + formatAmount(fees.total_fees) + '</strong></td></tr>';
+                    html += '<tr><td>Stripe Processing:</td><td>' + formatAmount(fees.stripe_fee) + '</td></tr>';
+                    html += '<tr><td><strong>Total Deductions:</strong></td><td><strong>' + formatAmount(fees.total_fees) + '</strong></td></tr>';
                     html += '<tr><td><strong>Net Amount:</strong></td><td><strong>' + formatAmount(fees.net_amount) + '</strong></td></tr>';
                     html += '</table>';
                     
@@ -286,3 +288,4 @@
     };
 
 })(jQuery);
+

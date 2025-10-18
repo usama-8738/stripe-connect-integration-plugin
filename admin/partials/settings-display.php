@@ -7,6 +7,8 @@ $live_publishable_key = get_option('sci_live_publishable_key', '');
 $live_secret_key = get_option('sci_live_secret_key', '');
 $commission_fee_percentage = get_option('sci_commission_fee_percentage', 2.9);
 $commission_fee_fixed = get_option('sci_commission_fee_fixed', 0.30);
+$stripe_fee_percentage = get_option('sci_stripe_fee_percentage', 2.9);
+$stripe_fee_fixed = get_option('sci_stripe_fee_fixed', 0.30);
 $application_fee_percentage = get_option('sci_application_fee_percentage', 5.0);
 $enable_uber_direct = get_option('sci_enable_uber_direct', false);
 $uber_direct_fee_percentage = get_option('sci_uber_direct_fee_percentage', 2.0);
@@ -125,7 +127,7 @@ $log_retention_days = get_option('sci_log_retention_days', 30);
             
             <table class="form-table">
                 <tr>
-                    <th scope="row">Commission Fee</th>
+                    <th scope="row">Platform Commission</th>
                     <td>
                         <div class="fee-inputs">
                             <input type="number" 
@@ -144,7 +146,31 @@ $log_retention_days = get_option('sci_log_retention_days', 30);
                                    class="small-text">
                             <span><?php echo $currency; ?></span>
                         </div>
-                        <p class="description">Standard processing fee (e.g., 2.9% + $0.30)</p>
+                        <p class="description">Percentage and optional fixed amount retained by your marketplace. This fee is hidden from customers.</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Stripe Processing Fee</th>
+                    <td>
+                        <div class="fee-inputs">
+                            <input type="number" 
+                                   name="stripe_fee_percentage" 
+                                   value="<?php echo esc_attr($stripe_fee_percentage); ?>"
+                                   step="0.01"
+                                   min="0"
+                                   max="100"
+                                   class="small-text">
+                            <span>% +</span>
+                            <input type="number" 
+                                   name="stripe_fee_fixed" 
+                                   value="<?php echo esc_attr($stripe_fee_fixed); ?>"
+                                   step="0.01"
+                                   min="0"
+                                   class="small-text">
+                            <span><?php echo $currency; ?></span>
+                        </div>
+                        <p class="description">Reference the processing fee Stripe deducts (e.g., 2.9% + <?php echo $currency; ?>0.30) so reporting and vendor payouts reflect real settlement amounts.</p>
                     </td>
                 </tr>
                 

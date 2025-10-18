@@ -51,7 +51,22 @@ $total_revenue = $wpdb->get_var($wpdb->prepare(
 ));
 
 $total_fees = $wpdb->get_var($wpdb->prepare(
-    "SELECT SUM(commission_fee + application_fee + uber_direct_fee) FROM {$table} WHERE mode = %s AND status = 'succeeded'",
+    "SELECT SUM(commission_fee + application_fee + uber_direct_fee + stripe_fee) FROM {$table} WHERE mode = %s AND status = 'succeeded'",
+    $mode
+));
+
+$total_platform_fees = $wpdb->get_var($wpdb->prepare(
+    "SELECT SUM(platform_fee) FROM {$table} WHERE mode = %s AND status = 'succeeded'",
+    $mode
+));
+
+$total_stripe_fees = $wpdb->get_var($wpdb->prepare(
+    "SELECT SUM(stripe_fee) FROM {$table} WHERE mode = %s AND status = 'succeeded'",
+    $mode
+));
+
+$total_net = $wpdb->get_var($wpdb->prepare(
+    "SELECT SUM(net_amount) FROM {$table} WHERE mode = %s AND status = 'succeeded'",
     $mode
 ));
 
@@ -84,42 +99,45 @@ $average_transaction = $total_revenue && $transaction_count > 0 ? $total_revenue
             <div class="stat-content">
                 <h3>Total Revenue</h3>
                 <p class="stat-value">$<?php echo number_format($total_revenue ?: 0, 2); ?></p>
+                <span class="stat-label"><?php echo number_format($transaction_count); ?> transactions</span>
             </div>
         </div>
         
         <div class="sci-stat-card">
             <div class="stat-icon">
-                <span class="dashicons dashicons-minus-alt"></span>
+                <span class="dashicons dashicons-awards"></span>
             </div>
             <div class="stat-content">
-                <h3>Total Fees</h3>
-                <p class="stat-value">$<?php echo number_format($total_fees ?: 0, 2); ?></p>
+                <h3>Platform Fees</h3>
+                <p class="stat-value">$<?php echo number_format($total_platform_fees ?: 0, 2); ?></p>
+                <span class="stat-label">Commission + application</span>
             </div>
         </div>
         
         <div class="sci-stat-card">
             <div class="stat-icon">
-                <span class="dashicons dashicons-cart"></span>
+                <span class="dashicons dashicons-money-alt"></span>
             </div>
             <div class="stat-content">
-                <h3>Total Transactions</h3>
-                <p class="stat-value"><?php echo number_format($transaction_count); ?></p>
+                <h3>Stripe Fees</h3>
+                <p class="stat-value">$<?php echo number_format($total_stripe_fees ?: 0, 2); ?></p>
             </div>
         </div>
         
         <div class="sci-stat-card">
             <div class="stat-icon">
-                <span class="dashicons dashicons-analytics"></span>
+                <span class="dashicons dashicons-bank"></span>
             </div>
             <div class="stat-content">
-                <h3>Average Transaction</h3>
-                <p class="stat-value">$<?php echo number_format($average_transaction, 2); ?></p>
+                <h3>Net Paid to Vendors</h3>
+                <p class="stat-value">$<?php echo number_format($total_net ?: 0, 2); ?></p>
+                <span class="stat-label">Average $<?php echo number_format($average_transaction, 2); ?></span>
             </div>
         </div>
     </div>
     
     <!-- Filters and Search -->
-    <div class="tablenav top">
+    <div class="sci-section tablenav top">
         <form method="get" action="">
             <input type="hidden" name="page" value="stripe-connect-transactions">
             
@@ -157,6 +175,7 @@ $average_transaction = $total_revenue && $transaction_count > 0 ? $total_revenue
     </div>
     
     <!-- Transactions Table -->
+    <div class="sci-section">
     <table class="wp-list-table widefat fixed striped transactions-table">
         <thead>
             <tr>
@@ -175,7 +194,12 @@ $average_transaction = $total_revenue && $transaction_count > 0 ? $total_revenue
             <?php if ($transactions): ?>
                 <?php foreach ($transactions as $transaction): ?>
                     <?php 
-                    $total_fees_amount = $transaction->commission_fee + $transaction->application_fee + $transaction->uber_direct_fee;
+                    $platform_fees_amount = (isset($transaction->platform_fee) && $transaction->platform_fee > 0)
+                        ? $transaction->platform_fee
+                        : ($transaction->commission_fee + $transaction->application_fee + $transaction->uber_direct_fee);
+                    $stripe_fee_amount = isset($transaction->stripe_fee) ? $transaction->stripe_fee : 0;
+                    $total_fees_amount = $platform_fees_amount + $stripe_fee_amount;
+                    $fulfillment_label = !empty($transaction->fulfillment_type) ? ucfirst($transaction->fulfillment_type) : 'Delivery';
                     ?>
                     <tr>
                         <td>
@@ -190,11 +214,14 @@ $average_transaction = $total_revenue && $transaction_count > 0 ? $total_revenue
                         <td>
                             <?php echo Stripe_Connect_Helper::format_amount($total_fees_amount, $transaction->currency); ?>
                             <div class="fee-breakdown" style="font-size: 11px; color: #666; margin-top: 3px;">
-                                Commission: <?php echo Stripe_Connect_Helper::format_amount($transaction->commission_fee, $transaction->currency); ?><br>
-                                Application: <?php echo Stripe_Connect_Helper::format_amount($transaction->application_fee, $transaction->currency); ?>
+                                <div>Platform: <?php echo Stripe_Connect_Helper::format_amount($platform_fees_amount, $transaction->currency); ?></div>
+                                <div class="indent">Commission: <?php echo Stripe_Connect_Helper::format_amount($transaction->commission_fee, $transaction->currency); ?></div>
+                                <div class="indent">Application: <?php echo Stripe_Connect_Helper::format_amount($transaction->application_fee, $transaction->currency); ?></div>
                                 <?php if ($transaction->uber_direct_fee > 0): ?>
-                                    <br>Uber Direct: <?php echo Stripe_Connect_Helper::format_amount($transaction->uber_direct_fee, $transaction->currency); ?>
+                                    <div class="indent">Delivery: <?php echo Stripe_Connect_Helper::format_amount($transaction->uber_direct_fee, $transaction->currency); ?></div>
                                 <?php endif; ?>
+                                <div>Stripe: <?php echo Stripe_Connect_Helper::format_amount($stripe_fee_amount, $transaction->currency); ?></div>
+                                <div>Fulfillment: <?php echo esc_html($fulfillment_label); ?></div>
                             </div>
                         </td>
                         <td><?php echo Stripe_Connect_Helper::format_amount($transaction->net_amount, $transaction->currency); ?></td>
@@ -204,7 +231,7 @@ $average_transaction = $total_revenue && $transaction_count > 0 ? $total_revenue
                                     <?php echo esc_html($transaction->customer_email); ?>
                                 </a>
                             <?php else: ?>
-                                <em>—</em>
+                                <em>n/a</em>
                             <?php endif; ?>
                         </td>
                         <td>
@@ -230,6 +257,7 @@ $average_transaction = $total_revenue && $transaction_count > 0 ? $total_revenue
             <?php endif; ?>
         </tbody>
     </table>
+    </div>
 </div>
 
 <!-- Transaction Details Modal -->
@@ -339,3 +367,4 @@ jQuery(document).ready(function($) {
     font-size: 10px;
 }
 </style>
+

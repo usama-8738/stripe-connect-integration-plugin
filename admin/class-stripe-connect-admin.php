@@ -25,9 +25,23 @@ class Stripe_Connect_Admin {
         }
 
         wp_enqueue_style(
+            $this->plugin_name . '-material-icons',
+            'https://fonts.googleapis.com/icon?family=Material+Icons',
+            array(),
+            null
+        );
+
+        wp_enqueue_style(
+            $this->plugin_name . '-material',
+            'https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.css',
+            array(),
+            '14.0.0'
+        );
+
+        wp_enqueue_style(
             $this->plugin_name . '-admin',
             SCI_PLUGIN_URL . 'assets/css/admin-style.css',
-            array(),
+            array($this->plugin_name . '-material'),
             $this->version,
             'all'
         );
@@ -35,7 +49,7 @@ class Stripe_Connect_Admin {
         wp_enqueue_style(
             $this->plugin_name . '-dashboard',
             SCI_PLUGIN_URL . 'assets/css/dashboard.css',
-            array(),
+            array($this->plugin_name . '-material'),
             $this->version,
             'all'
         );
@@ -65,9 +79,17 @@ class Stripe_Connect_Admin {
         }
 
         wp_enqueue_script(
+            $this->plugin_name . '-material',
+            'https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.js',
+            array(),
+            '14.0.0',
+            true
+        );
+
+        wp_enqueue_script(
             $this->plugin_name . '-admin',
             SCI_PLUGIN_URL . 'assets/js/admin-script.js',
-            array('jquery'),
+            array('jquery', $this->plugin_name . '-material'),
             $this->version,
             false
         );
@@ -136,10 +158,14 @@ class Stripe_Connect_Admin {
                 "SELECT SUM(application_fee) FROM {$table} WHERE mode = %s AND status = 'succeeded'",
                 $mode
             ));
-            $fee_uber = (float) $wpdb->get_var($wpdb->prepare(
-                "SELECT SUM(uber_direct_fee) FROM {$table} WHERE mode = %s AND status = 'succeeded'",
-                $mode
-            ));
+			$fee_uber = (float) $wpdb->get_var($wpdb->prepare(
+				"SELECT SUM(uber_direct_fee) FROM {$table} WHERE mode = %s AND status = 'succeeded'",
+				$mode
+			));
+			$fee_stripe = (float) $wpdb->get_var($wpdb->prepare(
+				"SELECT SUM(stripe_fee) FROM {$table} WHERE mode = %s AND status = 'succeeded'",
+				$mode
+			));
 
             // Log counts
             $logger = new Stripe_Connect_Logger();
@@ -166,14 +192,15 @@ class Stripe_Connect_Admin {
                         'labels' => $labels,
                         'values' => $values,
                     ),
-                    'feeDistribution' => array(
-                        'labels' => array('Commission', 'Application', 'Uber Direct'),
-                        'values' => array(
-                            round($fee_commission, 2),
-                            round($fee_application, 2),
-                            round($fee_uber, 2),
-                        ),
-                    ),
+					'feeDistribution' => array(
+						'labels' => array('Commission', 'Application', 'Delivery', 'Stripe'),
+						'values' => array(
+							round($fee_commission, 2),
+							round($fee_application, 2),
+							round($fee_uber, 2),
+							round($fee_stripe, 2),
+						),
+					),
                     'logCounts' => array(
                         'info' => $info_count,
                         'warning' => $warning_count,
@@ -194,7 +221,7 @@ class Stripe_Connect_Admin {
             'manage_options',
             'stripe-connect',
             array($this, 'display_dashboard'),
-            'dashicons-credit-card',
+            'dashicons-money-alt',
             30
         );
         
@@ -311,9 +338,11 @@ class Stripe_Connect_Admin {
             'sci_test_secret_key' => sanitize_text_field($_POST['test_secret_key']),
             'sci_live_publishable_key' => sanitize_text_field($_POST['live_publishable_key']),
             'sci_live_secret_key' => sanitize_text_field($_POST['live_secret_key']),
-            'sci_commission_fee_percentage' => floatval($_POST['commission_fee_percentage']),
-            'sci_commission_fee_fixed' => floatval($_POST['commission_fee_fixed']),
-            'sci_application_fee_percentage' => floatval($_POST['application_fee_percentage']),
+			'sci_commission_fee_percentage' => floatval($_POST['commission_fee_percentage']),
+			'sci_commission_fee_fixed' => floatval($_POST['commission_fee_fixed']),
+			'sci_stripe_fee_percentage' => isset($_POST['stripe_fee_percentage']) ? floatval($_POST['stripe_fee_percentage']) : 0,
+			'sci_stripe_fee_fixed' => isset($_POST['stripe_fee_fixed']) ? floatval($_POST['stripe_fee_fixed']) : 0,
+			'sci_application_fee_percentage' => floatval($_POST['application_fee_percentage']),
             'sci_enable_uber_direct' => isset($_POST['enable_uber_direct']) ? true : false,
             'sci_uber_direct_fee_percentage' => floatval($_POST['uber_direct_fee_percentage']),
             'sci_currency' => sanitize_text_field($_POST['currency']),

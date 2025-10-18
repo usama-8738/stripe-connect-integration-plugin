@@ -1,4 +1,4 @@
-    <?php
+<?php
 class Stripe_Connect_Logger {
     
     private $table_name;

@@ -71,7 +71,7 @@ $tip_distribution = $wpdb->get_results($wpdb->prepare(
     <hr class="wp-header-end">
     
     <!-- Date Filter -->
-    <div class="tablenav top">
+    <div class="sci-section tablenav top">
         <form method="get" action="">
             <input type="hidden" name="page" value="stripe-connect-tip-reports">
             
@@ -158,6 +158,7 @@ $tip_distribution = $wpdb->get_results($wpdb->prepare(
     <?php endif; ?>
     
     <!-- Tips Table -->
+    <div class="sci-section">
     <h2>Recent Tips</h2>
     <table class="wp-list-table widefat fixed striped">
         <thead>
@@ -182,7 +183,7 @@ $tip_distribution = $wpdb->get_results($wpdb->prepare(
                                     #<?php echo esc_html($tip->order_id); ?>
                                 </a>
                             <?php else: ?>
-                                #<?php echo esc_html($tip->order_id); ?>
+                                <em>n/a</em>
                             <?php endif; ?>
                         </td>
                         <td>
@@ -194,7 +195,7 @@ $tip_distribution = $wpdb->get_results($wpdb->prepare(
                             <?php if ($tip->tip_percentage): ?>
                                 <span class="tip-percentage-badge"><?php echo esc_html($tip->tip_percentage); ?>%</span>
                             <?php else: ?>
-                                —
+                                <em>n/a</em>
                             <?php endif; ?>
                         </td>
                         <td>
@@ -221,6 +222,7 @@ $tip_distribution = $wpdb->get_results($wpdb->prepare(
             <?php endif; ?>
         </tbody>
     </table>
+    </div>
 </div>
 
 <script>
@@ -318,56 +320,39 @@ jQuery(document).ready(function($) {
 </script>
 
 <style>
-.tip-percentage-badge {
+.stripe-connect-wrap .tip-percentage-badge {
     display: inline-block;
-    padding: 3px 8px;
-    background: #667eea;
+    padding: 4px 10px;
+    background: var(--sci-primary);
     color: white;
-    border-radius: 12px;
+    border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
 }
 
-.tip-type-badge {
+.stripe-connect-wrap .tip-type-badge {
     display: inline-block;
-    padding: 3px 8px;
-    border-radius: 4px;
-    font-size: 11px;
-    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    text-transform: capitalize;
     font-weight: 600;
 }
 
-.tip-type-badge.percentage {
-    background: #dbeafe;
-    color: #1e40af;
+.stripe-connect-wrap .tip-type-badge.percentage {
+    background: rgba(0, 169, 255, 0.1);
+    color: #0086d0;
 }
 
-.tip-type-badge.fixed {
-    background: #d1fae5;
-    color: #065f46;
+.stripe-connect-wrap .tip-type-badge.fixed {
+    background: rgba(0, 217, 36, 0.1);
+    color: #00a41a;
 }
 
-.tip-type-badge.custom,
-.tip-type-badge.calculated {
-    background: #fef3c7;
-    color: #92400e;
-}
-
-.sci-charts-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin: 30px 0;
-}
-
-.chart-container {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-}
-
-.chart-container canvas {
-    max-height: 300px;
+.stripe-connect-wrap .tip-type-badge.custom,
+.stripe-connect-wrap .tip-type-badge.calculated {
+    background: rgba(245, 147, 0, 0.1);
+    color: #c77700;
 }
 </style>
+

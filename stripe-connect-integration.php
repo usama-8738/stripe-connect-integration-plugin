@@ -28,8 +28,28 @@ if (file_exists(SCI_PLUGIN_DIR . 'vendor/autoload.php')) {
 // Activation hook
 register_activation_hook(__FILE__, 'sci_activate');
 function sci_activate() {
-	require_once SCI_PLUGIN_DIR . 'includes/class-stripe-connect-activator.php';
-	Stripe_Connect_Activator::activate();
+	ob_start();
+
+	try {
+		require_once SCI_PLUGIN_DIR . 'includes/class-stripe-connect-activator.php';
+		Stripe_Connect_Activator::activate();
+	} finally {
+		$activation_output = ob_get_clean();
+
+		if ($activation_output !== false) {
+			$activation_output = trim($activation_output);
+
+			if ($activation_output !== '') {
+				error_log(
+					sprintf(
+						'[Stripe Connect Integration] Activation output suppressed (%d chars): %s',
+						strlen($activation_output),
+						$activation_output
+					)
+				);
+			}
+		}
+	}
 }
 
 // Deactivation hook

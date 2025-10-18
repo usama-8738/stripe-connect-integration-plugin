@@ -14,7 +14,22 @@ $total_revenue = (float) $wpdb->get_var($wpdb->prepare(
 ));
 
 $total_fees = (float) $wpdb->get_var($wpdb->prepare(
-    "SELECT SUM(commission_fee + application_fee + uber_direct_fee) FROM {$table} WHERE mode = %s AND status = 'succeeded' AND DATE(created_at) >= %s AND DATE(created_at) <= %s",
+    "SELECT SUM(commission_fee + application_fee + uber_direct_fee + stripe_fee) FROM {$table} WHERE mode = %s AND status = 'succeeded' AND DATE(created_at) >= %s AND DATE(created_at) <= %s",
+    $mode, $date_from, $date_to
+));
+
+$total_platform_fees = (float) $wpdb->get_var($wpdb->prepare(
+    "SELECT SUM(platform_fee) FROM {$table} WHERE mode = %s AND status = 'succeeded' AND DATE(created_at) >= %s AND DATE(created_at) <= %s",
+    $mode, $date_from, $date_to
+));
+
+$total_stripe_fees = (float) $wpdb->get_var($wpdb->prepare(
+    "SELECT SUM(stripe_fee) FROM {$table} WHERE mode = %s AND status = 'succeeded' AND DATE(created_at) >= %s AND DATE(created_at) <= %s",
+    $mode, $date_from, $date_to
+));
+
+$total_net = (float) $wpdb->get_var($wpdb->prepare(
+    "SELECT SUM(net_amount) FROM {$table} WHERE mode = %s AND status = 'succeeded' AND DATE(created_at) >= %s AND DATE(created_at) <= %s",
     $mode, $date_from, $date_to
 ));
 
@@ -69,7 +84,7 @@ $top_customers = $wpdb->get_results($wpdb->prepare(
     <hr class="wp-header-end">
     
     <!-- Date Range Filter -->
-    <div class="sci-analytics-filters">
+    <div class="sci-section sci-analytics-filters">
         <form method="get" action="">
             <input type="hidden" name="page" value="stripe-connect-analytics">
             
@@ -87,7 +102,7 @@ $top_customers = $wpdb->get_results($wpdb->prepare(
     <!-- Key Metrics -->
     <div class="sci-stats-grid">
         <div class="sci-stat-card">
-            <div class="sci-stat-icon revenue">
+            <div class="stat-icon revenue">
                 <span class="dashicons dashicons-chart-line"></span>
             </div>
             <div class="stat-content">
@@ -98,35 +113,35 @@ $top_customers = $wpdb->get_results($wpdb->prepare(
         </div>
         
         <div class="sci-stat-card">
-            <div class="sci-stat-icon fees">
-                <span class="dashicons dashicons-minus-alt"></span>
+            <div class="stat-icon fees">
+                <span class="dashicons dashicons-awards"></span>
             </div>
             <div class="stat-content">
-                <h3>Total Fees</h3>
-                <p class="stat-value">$<?php echo number_format($total_fees, 2); ?></p>
-                <span class="stat-label">All fees collected</span>
+                <h3>Platform Fees</h3>
+                <p class="stat-value">$<?php echo number_format($total_platform_fees, 2); ?></p>
+                <span class="stat-label">Commission + application</span>
             </div>
         </div>
         
         <div class="sci-stat-card">
-            <div class="sci-stat-icon transactions">
-                <span class="dashicons dashicons-cart"></span>
+            <div class="stat-icon transactions">
+                <span class="dashicons dashicons-money-alt"></span>
             </div>
             <div class="stat-content">
-                <h3>Transactions</h3>
-                <p class="stat-value"><?php echo number_format($transaction_count); ?></p>
-                <span class="stat-label">Total transactions</span>
+                <h3>Stripe Fees</h3>
+                <p class="stat-value">$<?php echo number_format($total_stripe_fees, 2); ?></p>
+                <span class="stat-label">Processing charges</span>
             </div>
         </div>
         
         <div class="sci-stat-card">
-            <div class="sci-stat-icon accounts">
-                <span class="dashicons dashicons-chart-bar"></span>
+            <div class="stat-icon accounts">
+                <span class="dashicons dashicons-bank"></span>
             </div>
             <div class="stat-content">
-                <h3>Average Transaction</h3>
-                <p class="stat-value">$<?php echo number_format($avg_transaction, 2); ?></p>
-                <span class="stat-label">Per transaction</span>
+                <h3>Net Paid to Vendors</h3>
+                <p class="stat-value">$<?php echo number_format($total_net, 2); ?></p>
+                <span class="stat-label"><?php echo number_format($transaction_count); ?> orders · Avg $<?php echo number_format($avg_transaction, 2); ?></span>
             </div>
         </div>
     </div>
@@ -146,7 +161,7 @@ $top_customers = $wpdb->get_results($wpdb->prepare(
     
     <!-- Top Customers -->
     <?php if (!empty($top_customers)): ?>
-    <div class="sci-top-customers">
+    <div class="sci-section sci-top-customers">
         <h2>Top Customers</h2>
         <table class="wp-list-table widefat fixed striped">
             <thead>
@@ -249,31 +264,37 @@ jQuery(document).ready(function($) {
 </script>
 
 <style>
-.stripe-connect-wrap .sci-analytics-filters {
-    background: #fff;
-    padding: 15px;
-    margin-bottom: 20px;
-    border: 1px solid #c3c4c7;
-    border-radius: 4px;
-}
-
 .stripe-connect-wrap .sci-analytics-filters form {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
 .stripe-connect-wrap .sci-analytics-filters label {
-    font-weight: 600;
+    font-weight: 500;
+    color: var(--sci-text-secondary);
 }
 
-.stripe-connect-wrap .sci-top-customers {
-    margin-top: 30px;
+.stripe-connect-wrap .stat-icon.revenue {
+    background: linear-gradient(135deg, #635bff 0%, #4f46e5 100%);
 }
 
-.stripe-connect-wrap .sci-top-customers h2 {
-    margin-bottom: 15px;
+.stripe-connect-wrap .stat-icon.fees {
+    background: linear-gradient(135deg, #f59300 0%, #c77700 100%);
+}
+
+.stripe-connect-wrap .stat-icon.transactions {
+    background: linear-gradient(135deg, #00d924 0%, #00a41a 100%);
+}
+
+.stripe-connect-wrap .stat-icon.accounts {
+    background: linear-gradient(135deg, #00a9ff 0%, #0086d0 100%);
+}
+
+.stripe-connect-wrap .stat-icon .dashicons {
+    color: #ffffff;
 }
 </style>
+
 

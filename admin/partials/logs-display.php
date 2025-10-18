@@ -113,7 +113,7 @@ $stats = $logger->get_log_stats();
     </div>
     
     <!-- Filters -->
-    <div class="tablenav top">
+    <div class="sci-section tablenav top">
         <form method="get" action="">
             <input type="hidden" name="page" value="stripe-connect-logs">
             
@@ -146,6 +146,7 @@ $stats = $logger->get_log_stats();
     </div>
     
     <!-- Logs Table -->
+    <div class="sci-section">
     <table class="wp-list-table widefat fixed striped">
         <thead>
             <tr>
@@ -196,6 +197,7 @@ $stats = $logger->get_log_stats();
             <?php endif; ?>
         </tbody>
     </table>
+    </div>
 </div>
 
 <script>

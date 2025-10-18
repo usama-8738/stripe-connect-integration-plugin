@@ -63,7 +63,7 @@ class Stripe_Connect_API {
         return null;
     }
     
-    public function create_payment_intent($amount, $currency = 'USD', $metadata = array()) {
+    public function create_payment_intent($amount, $currency = 'USD', $metadata = array(), $context = array()) {
         if (!$this->is_stripe_sdk_loaded()) {
             return array(
                 'success' => false,
@@ -73,22 +73,42 @@ class Stripe_Connect_API {
         
         try {
             $fees = new Stripe_Connect_Fees();
-            $fee_breakdown = $fees->calculate_fees($amount);
+            $fee_breakdown = $fees->calculate_fees($amount, $context);
+            
+            $charge_amount = isset($context['charge_amount']) ? floatval($context['charge_amount']) : $amount;
+            $amount_in_cents = (int) round($charge_amount * 100);
+            $application_fee_in_cents = (int) round($fee_breakdown['platform_fees'] * 100);
+            $application_fee_in_cents = max(0, min($amount_in_cents, $application_fee_in_cents));
             
             $payment_intent_data = array(
-                'amount' => $amount * 100, // Convert to cents
+                'amount' => $amount_in_cents,
                 'currency' => $currency,
                 'metadata' => array_merge($metadata, array(
+                    // New namespaced metadata for clarity
+                    'sci_commission_fee' => $fee_breakdown['commission_fee'],
+                    'sci_application_fee' => $fee_breakdown['application_fee'],
+                    'sci_uber_direct_fee' => $fee_breakdown['uber_direct_fee'],
+                    'sci_stripe_fee' => $fee_breakdown['stripe_fee'],
+                    'sci_platform_fees' => $fee_breakdown['platform_fees'],
+                    'sci_total_fees' => $fee_breakdown['total_fees'],
+                    'sci_net_amount' => $fee_breakdown['net_amount'],
+                    'sci_fulfillment_type' => $fee_breakdown['fulfillment_type'],
+                    'sci_tip_amount' => $fee_breakdown['tip_amount'],
+                    'sci_total_amount' => $fee_breakdown['total_amount'],
+                    'sci_base_amount' => $fee_breakdown['base_amount'],
+                    'sci_charge_amount' => $charge_amount,
+                    // Legacy keys for backward compatibility
                     'commission_fee' => $fee_breakdown['commission_fee'],
                     'application_fee' => $fee_breakdown['application_fee'],
                     'uber_direct_fee' => $fee_breakdown['uber_direct_fee'],
                     'net_amount' => $fee_breakdown['net_amount'],
+                    'total_amount' => $fee_breakdown['total_amount'],
                 )),
             );
             
             // Add application fee if configured
-            if ($fee_breakdown['total_fees'] > 0) {
-                $payment_intent_data['application_fee_amount'] = $fee_breakdown['total_fees'] * 100;
+            if ($application_fee_in_cents > 0) {
+                $payment_intent_data['application_fee_amount'] = $application_fee_in_cents;
             }
             
             $payment_intent_class = $this->get_stripe_class('PaymentIntent');

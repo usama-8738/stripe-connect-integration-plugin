@@ -143,6 +143,35 @@
     cursor: not-allowed;
 }
 
+.fee-breakdown {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.fee-breakdown td {
+    padding: 6px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.fee-breakdown .indent td {
+    padding-left: 16px;
+    color: #6b7280;
+    font-size: 13px;
+    border: none;
+}
+
+.fee-breakdown .total-row td {
+    font-weight: 600;
+    border-top: 2px solid #e5e7eb;
+    padding-top: 10px;
+}
+
+.fee-breakdown .net-row td {
+    font-size: 16px;
+    color: #065f46;
+    font-weight: 600;
+}
+
 /* Loading Spinner */
 .sci-spinner {
     display: inline-block;

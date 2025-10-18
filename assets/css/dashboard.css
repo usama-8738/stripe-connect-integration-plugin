@@ -1,114 +1,430 @@
-/* Stripe Connect Integration – Dashboard Styles */
+/* Stripe Connect Integration - Dashboard Specific Styles */
 
+/* Dashboard Container */
 .stripe-connect-wrap.sci-dashboard {
-    background: var(--sci-color-surface-muted);
-    padding: var(--sci-spacing-6) var(--sci-spacing-8) var(--sci-spacing-10);
-    overflow-x: hidden;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
-/* Heading ----------------------------------------------------------------- */
-.stripe-connect-wrap .sci-dashboard h1.wp-heading-inline {
-    margin-bottom: var(--sci-spacing-2);
+/* Dashboard Header */
+.stripe-connect-wrap .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
 }
 
-/* Stats grid --------------------------------------------------------------- */
-.stripe-connect-wrap .sci-dashboard .sci-stats-grid {
-    margin-top: var(--sci-spacing-5);
+/* Secondary Stats Row */
+.stripe-connect-wrap .sci-secondary-stats {
+    margin-top: -12px;
+    margin-bottom: 32px;
 }
 
-.stripe-connect-wrap .sci-dashboard .sci-stats-grid.secondary {
-    margin-top: var(--sci-spacing-4);
+/* Dashboard Stat Cards - Special Styling */
+.stripe-connect-wrap.sci-dashboard .sci-stat-card {
+    position: relative;
+    overflow: hidden;
 }
 
-.stripe-connect-wrap .sci-dashboard .sci-stat-card .stat-icon {
-    background: var(--sci-color-primary);
+.stripe-connect-wrap.sci-dashboard .sci-stat-card:before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(99, 91, 255, 0.05) 0%, transparent 70%);
+    pointer-events: none;
 }
 
-/* Quick actions ----------------------------------------------------------- */
-.stripe-connect-wrap .sci-dashboard .sci-quick-actions .button-primary {
-    background: linear-gradient(135deg, var(--sci-color-primary), var(--sci-color-accent));
+.stripe-connect-wrap.sci-dashboard .sci-stat-card:hover:before {
+    background: radial-gradient(circle, rgba(99, 91, 255, 0.08) 0%, transparent 70%);
 }
 
-/* Charts ------------------------------------------------------------------ */
-.stripe-connect-wrap .sci-dashboard .sci-charts-section {
+/* Different icon colors for different stats */
+.stripe-connect-wrap.sci-dashboard .sci-stat-card:nth-child(1) .stat-icon {
+    background: linear-gradient(135deg, #635bff 0%, #4f46e5 100%);
+}
+
+.stripe-connect-wrap.sci-dashboard .sci-stat-card:nth-child(2) .stat-icon {
+    background: linear-gradient(135deg, #00d924 0%, #00a41a 100%);
+}
+
+.stripe-connect-wrap.sci-dashboard .sci-stat-card:nth-child(3) .stat-icon {
+    background: linear-gradient(135deg, #f59300 0%, #c77700 100%);
+}
+
+.stripe-connect-wrap.sci-dashboard .sci-stat-card:nth-child(4) .stat-icon {
+    background: linear-gradient(135deg, #00a9ff 0%, #0086d0 100%);
+}
+
+/* Status Indicator Animation */
+.stripe-connect-wrap .status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stripe-connect-wrap .status-dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    background: var(--sci-success);
+    border-radius: 50%;
+}
+
+.stripe-connect-wrap .status-dot:before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    background: var(--sci-success);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+}
+
+/* Quick Actions Enhancement */
+.stripe-connect-wrap .sci-quick-actions {
+    background: linear-gradient(135deg, var(--sci-bg-primary) 0%, var(--sci-bg-secondary) 100%);
+}
+
+.stripe-connect-wrap .sci-quick-actions .action-buttons {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: var(--sci-spacing-5);
-    margin-bottom: var(--sci-spacing-6);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
 }
 
-.stripe-connect-wrap .sci-dashboard .chart-container {
-    padding: var(--sci-spacing-5);
-    border-radius: var(--sci-radius-lg);
-    border: 1px solid var(--sci-color-border);
-    background: var(--sci-color-surface);
-    box-shadow: var(--sci-shadow-xs);
+.stripe-connect-wrap .sci-quick-actions .button {
+    justify-content: center;
+    padding: 12px 20px;
+    font-weight: 500;
 }
 
-.stripe-connect-wrap .sci-dashboard .chart-container h3 {
-    margin: 0 0 var(--sci-spacing-4);
-    font-size: 17px;
+.stripe-connect-wrap .sci-quick-actions .button-primary {
+    background: var(--sci-primary);
+    color: white;
+    box-shadow: 0 2px 8px rgba(99, 91, 255, 0.25);
+}
+
+.stripe-connect-wrap .sci-quick-actions .button-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 91, 255, 0.35);
+}
+
+/* Charts Section Enhancement */
+.stripe-connect-wrap .sci-charts-section {
+    margin-bottom: 32px;
+}
+
+.stripe-connect-wrap .chart-container {
+    position: relative;
+}
+
+.stripe-connect-wrap .chart-container .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.stripe-connect-wrap .chart-container .chart-period {
+    display: flex;
+    gap: 8px;
+}
+
+.stripe-connect-wrap .chart-container .chart-period button {
+    padding: 4px 12px;
+    border: 1px solid var(--sci-border);
+    background: transparent;
+    border-radius: var(--sci-radius-sm);
+    font-size: 12px;
+    color: var(--sci-text-muted);
+    cursor: pointer;
+    transition: var(--sci-transition);
+}
+
+.stripe-connect-wrap .chart-container .chart-period button.active,
+.stripe-connect-wrap .chart-container .chart-period button:hover {
+    background: var(--sci-primary);
+    color: white;
+    border-color: var(--sci-primary);
+}
+
+/* Chart Canvas Styling */
+.stripe-connect-wrap .chart-container canvas {
+    max-height: 300px;
+    width: 100% !important;
+    height: auto !important;
+}
+
+/* Recent Transactions Enhancement */
+.stripe-connect-wrap .sci-recent-transactions {
+    position: relative;
+}
+
+.stripe-connect-wrap .sci-recent-transactions .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.stripe-connect-wrap .sci-recent-transactions .view-all {
+    margin: 0;
+}
+
+.stripe-connect-wrap .sci-recent-transactions .view-all a {
+    color: var(--sci-primary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: var(--sci-transition);
+}
+
+.stripe-connect-wrap .sci-recent-transactions .view-all a:hover {
+    gap: 8px;
+}
+
+.stripe-connect-wrap .sci-recent-transactions .view-all a:after {
+    content: '→';
+    font-size: 16px;
+}
+
+/* Transaction Table Styling */
+.stripe-connect-wrap .sci-recent-transactions table {
+    margin: 0;
+}
+
+.stripe-connect-wrap .sci-recent-transactions tbody tr {
+    transition: var(--sci-transition);
+}
+
+.stripe-connect-wrap .sci-recent-transactions tbody tr:hover {
+    background: var(--sci-bg-secondary);
+    transform: translateX(4px);
+}
+
+.stripe-connect-wrap .sci-recent-transactions code {
+    font-size: 12px;
+    font-family: 'SF Mono', Monaco, Consolas, monospace;
+}
+
+/* Logs Summary Enhancement */
+.stripe-connect-wrap .sci-logs-summary {
+    background: var(--sci-bg-primary);
+}
+
+.stripe-connect-wrap .logs-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 24px;
+    padding: 20px;
+    background: var(--sci-bg-secondary);
+    border-radius: var(--sci-radius-md);
+    margin: 20px 0;
+}
+
+.stripe-connect-wrap .log-stat {
+    text-align: center;
+}
+
+.stripe-connect-wrap .log-stat .log-count {
+    display: block;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.stripe-connect-wrap .log-stat .log-level {
+    display: inline-block;
+    width: auto;
+    margin: 0;
+}
+
+/* Recent Logs List */
+.stripe-connect-wrap .recent-logs {
+    margin-top: 20px;
+}
+
+.stripe-connect-wrap .recent-logs h4 {
+    font-size: 14px;
     font-weight: 600;
+    color: var(--sci-text-secondary);
+    margin: 0 0 12px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-.stripe-connect-wrap .sci-dashboard .chart-container canvas {
-    height: 300px !important;
+.stripe-connect-wrap .recent-logs .log-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    background: var(--sci-bg-secondary);
+    border-radius: var(--sci-radius-sm);
+    margin-bottom: 8px;
+    font-size: 13px;
+    transition: var(--sci-transition);
 }
 
-/* Recent transactions ----------------------------------------------------- */
-.stripe-connect-wrap .sci-dashboard .sci-recent-transactions,
-.stripe-connect-wrap .sci-dashboard .sci-logs-summary {
-    padding: var(--sci-spacing-5);
-    border-radius: var(--sci-radius-lg);
-    border: 1px solid var(--sci-color-border);
-    box-shadow: var(--sci-shadow-xs);
-    background: var(--sci-color-surface);
-    margin-bottom: var(--sci-spacing-6);
+.stripe-connect-wrap .recent-logs .log-item:hover {
+    background: var(--sci-bg-tertiary);
 }
 
-.stripe-connect-wrap .sci-dashboard .sci-recent-transactions h2,
-.stripe-connect-wrap .sci-dashboard .sci-logs-summary h2 {
-    margin: 0 0 var(--sci-spacing-4);
+.stripe-connect-wrap .recent-logs .log-item .log-time {
+    color: var(--sci-text-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Empty States */
+.stripe-connect-wrap .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--sci-text-muted);
+}
+
+.stripe-connect-wrap .empty-state .dashicons {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: var(--sci-border);
+    margin-bottom: 16px;
+}
+
+.stripe-connect-wrap .empty-state h3 {
     font-size: 18px;
     font-weight: 600;
+    color: var(--sci-text-secondary);
+    margin: 0 0 8px 0;
 }
 
-/* Logs summary stats ------------------------------------------------------ */
-.stripe-connect-wrap .sci-dashboard .logs-stats {
-    display: flex;
-    gap: var(--sci-spacing-4);
-    flex-wrap: wrap;
+.stripe-connect-wrap .empty-state p {
+    margin: 0 0 20px 0;
 }
 
-.stripe-connect-wrap .sci-dashboard .log-stat {
-    flex: 1;
-    min-width: 160px;
+/* Loading States */
+.stripe-connect-wrap .loading {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: var(--sci-spacing-3) var(--sci-spacing-4);
-    background: var(--sci-color-surface-muted);
-    border-radius: var(--sci-radius-md);
+    justify-content: center;
+    padding: 40px;
+    color: var(--sci-text-muted);
 }
 
-.stripe-connect-wrap .sci-dashboard .log-stat .log-count {
-    font-size: 22px;
-    font-weight: 700;
+.stripe-connect-wrap .loading .spinner {
+    margin-right: 12px;
 }
 
-/* Responsive -------------------------------------------------------------- */
-@media (max-width: 960px) {
-    .stripe-connect-wrap.sci-dashboard {
-        padding: var(--sci-spacing-5);
+/* Responsive Adjustments */
+@media (max-width: 1200px) {
+    .stripe-connect-wrap .sci-charts-section {
+        grid-template-columns: 1fr;
     }
 }
 
-@media (max-width: 640px) {
-    .stripe-connect-wrap.sci-dashboard {
-        padding: var(--sci-spacing-4);
+@media (max-width: 768px) {
+    .stripe-connect-wrap .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
     }
+    
+    .stripe-connect-wrap .sci-quick-actions .action-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .stripe-connect-wrap .logs-stats {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .stripe-connect-wrap .sci-recent-transactions table {
+        font-size: 12px;
+    }
+    
+    .stripe-connect-wrap .sci-recent-transactions tbody tr:hover {
+        transform: none;
+    }
+}
 
-    .stripe-connect-wrap .sci-dashboard .chart-container canvas {
-        height: 250px !important;
+/* Dark Mode Support (if WordPress admin is in dark mode) */
+@media (prefers-color-scheme: dark) {
+    .stripe-connect-wrap {
+        --sci-bg-secondary: #1a1f2e;
+        --sci-bg-tertiary: #0f1419;
+        --sci-text-primary: #f0f2f5;
+        --sci-text-secondary: #c1c7d0;
+        --sci-text-muted: #8792a2;
+        --sci-border: #2d3748;
+        --sci-border-light: #1a202c;
     }
+    
+    .stripe-connect-wrap .sci-stat-card:before {
+        background: radial-gradient(circle, rgba(99, 91, 255, 0.1) 0%, transparent 70%);
+    }
+}
+
+/* Animation Classes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.stripe-connect-wrap .fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.stripe-connect-wrap .slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Hover Effects */
+.stripe-connect-wrap [class*="sci-"] {
+    transition: var(--sci-transition);
+}
+
+/* Ensure all dashboard elements are properly contained */
+.stripe-connect-wrap.sci-dashboard > * {
+    max-width: 100%;
+    overflow-x: hidden;
 }

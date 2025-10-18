@@ -36,6 +36,7 @@ class Stripe_Connect_Integration {
         require_once SCI_PLUGIN_DIR . 'includes/class-stripe-connect-fees.php';
         require_once SCI_PLUGIN_DIR . 'includes/class-stripe-connect-logger.php';
         require_once SCI_PLUGIN_DIR . 'includes/class-stripe-connect-tips.php';
+        require_once SCI_PLUGIN_DIR . 'includes/class-stripe-connect-orders.php';
         
         // Load admin classes
         require_once SCI_PLUGIN_DIR . 'admin/class-stripe-connect-admin.php';
@@ -99,6 +100,7 @@ class Stripe_Connect_Integration {
     public function init_woocommerce_features() {
         if (class_exists('WooCommerce')) {
             new Stripe_Connect_Tips();
+            new Stripe_Connect_Orders();
         }
     }
     
@@ -166,3 +168,4 @@ class Stripe_Connect_Loader {
         }
     }
 }
+

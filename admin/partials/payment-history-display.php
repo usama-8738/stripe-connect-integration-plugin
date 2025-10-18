@@ -30,7 +30,7 @@ $error_message = $has_error ? $result['error'] : '';
     <?php endif; ?>
     
     <!-- Filters -->
-    <div class="tablenav top">
+    <div class="sci-section tablenav top">
         <form method="get" action="">
             <input type="hidden" name="page" value="stripe-connect-payment-history">
             
@@ -53,6 +53,7 @@ $error_message = $has_error ? $result['error'] : '';
     </div>
     
     <!-- Payments Table -->
+    <div class="sci-section">
     <table class="wp-list-table widefat fixed striped sci-payments-table">
         <thead>
             <tr>
@@ -87,7 +88,7 @@ $error_message = $has_error ? $result['error'] : '';
                             <?php elseif ($payment['customer']): ?>
                                 <code><?php echo esc_html($payment['customer']); ?></code>
                             <?php else: ?>
-                                <em>—</em>
+                                <em>n/a</em>
                             <?php endif; ?>
                         </td>
                         <td>
@@ -132,8 +133,9 @@ $error_message = $has_error ? $result['error'] : '';
             <?php endif; ?>
         </tbody>
     </table>
+    </div>
     
-    <div class="tablenav bottom">
+    <div class="sci-section tablenav bottom">
         <p class="description">
             Payments are fetched directly from Stripe. This shows the latest <?php echo count($payments); ?> payments.
         </p>
